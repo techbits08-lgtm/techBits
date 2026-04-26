@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Projets & Tutoriels — TechBits.MA</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+<style>
+:root{
+  --bg:        #070910;
+  --surface:   #0d1120;
+  --card:      #0f1423;
+  --card2:     #111827;
+  --border:    rgba(0,229,255,.1);
+  --border-h:  rgba(0,229,255,.3);
+  --accent:    #00e5ff;
+  --accent2:   #ff6b35;
+  --purple:    #a855f7;
+  --green:     #25d366;
+  --neon:      #39ff14;
+  --yellow:    #fbbf24;
+  --text:      #e8edf8;
+  --muted:     #7986a8;
+  --glow:      0 0 28px rgba(0,229,255,.3);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Rajdhani',sans-serif;
+  overflow-x:hidden;
+}
+
+/* scanlines */
+body::after{
+  content:'';position:fixed;inset:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.05) 3px,rgba(0,0,0,.05) 4px);
+  pointer-events:none;z-index:9998;
+}
+
+
+
+.logo em{color:var(--accent2);font-style:normal;}
+
+
+
+
+
+/* ── HERO ── */
+.hero{
+  min-height:56vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:100px 24px 60px;
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+
+/* animated particle field */
+.hero-bg{
+  position:absolute;inset:0;overflow:hidden;
+}
+.hero-bg canvas{display:block;width:100%;height:100%;}
+
+/* diagonal accent slash */
+.hero::before{
+  content:'';
+  position:absolute;
+  top:-80px;right:-100px;
+  width:500px;height:500px;
+  background:radial-gradient(circle at center, rgba(168,85,247,.12), transparent 70%);
+  pointer-events:none;
+}
+.hero::after{
+  content:'';
+  position:absolute;
+  bottom:-60px;left:-80px;
+  width:400px;height:400px;
+  background:radial-gradient(circle at center, rgba(0,229,255,.08), transparent 70%);
+  pointer-events:none;
+}
+
+.hero-inner{position:relative;z-index:2;max-width:750px;}
+
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(168,85,247,.1);
+  border:1px solid rgba(168,85,247,.3);
+  color:var(--purple);
+  padding:5px 16px;border-radius:2px;
+  font-family:'Orbitron';font-size:.65rem;letter-spacing:4px;
+  margin-bottom:22px;
+  animation:fadeUp .7s ease both;
+}
+.hero-eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--purple);animation:blink 1.8s infinite;}
+
+.hero h1{
+  font-family:'Orbitron';font-weight:900;
+  font-size:clamp(2.2rem,6vw,4rem);
+  line-height:1.05;margin-bottom:16px;
+  animation:fadeUp .7s .15s ease both;
+}
+.hero h1 .c1{color:var(--accent);}
+.hero h1 .c2{color:var(--accent2);}
+.hero h1 .c3{color:var(--purple);}
+
+.hero-sub{
+  color:var(--muted);font-size:1.05rem;line-height:1.7;
+  max-width:560px;margin:0 auto 32px;
+  animation:fadeUp .7s .3s ease both;
+}
+
+.hero-stats{
+  display:flex;gap:32px;justify-content:center;flex-wrap:wrap;
+  animation:fadeUp .7s .45s ease both;
+}
+.stat{text-align:center;}
+.stat-num{font-family:'Orbitron';font-size:1.8rem;font-weight:900;color:var(--accent);}
+.stat-label{font-size:.75rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+/* ── FILTER BAR ── */
+.filter-bar{
+  display:flex;align-items:center;justify-content:center;
+  flex-wrap:wrap;gap:10px;
+  padding:32px 24px 0;
+  position:relative;z-index:2;
+}
+
+.filter-btn{
+  padding:8px 20px;
+  background:transparent;
+  border:1px solid var(--border);
+  border-radius:2px;
+  color:var(--muted);
+  font-family:'Orbitron';font-size:.65rem;
+  letter-spacing:2px;cursor:pointer;
+  transition:.25s;
+  user-select:none;
+}
+.filter-btn:hover{border-color:var(--border-h);color:var(--text);}
+.filter-btn.active{
+  background:rgba(0,229,255,.1);
+  border-color:var(--accent);
+  color:var(--accent);
+  box-shadow:0 0 16px rgba(0,229,255,.2);
+}
+
+/* ── DIFFICULTY PILL ── */
+.diff{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:3px 10px;border-radius:2px;
+  font-family:'Orbitron';font-size:.58rem;letter-spacing:1px;
+}
+.diff.easy{background:rgba(57,255,20,.1);border:1px solid rgba(57,255,20,.25);color:var(--neon);}
+.diff.medium{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.25);color:var(--yellow);}
+.diff.hard{background:rgba(255,107,53,.1);border:1px solid rgba(255,107,53,.25);color:var(--accent2);}
+
+/* ── PROJECT GRID ── */
+.projects{
+  max-width:1200px;margin:0 auto;
+  padding:32px 24px 80px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+@media(max-width:960px){.projects{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:580px){.projects{grid-template-columns:1fr;}}
+
+.proj-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+  transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+  cursor:pointer;
+  position:relative;
+  animation:cardIn .5s ease both;
+}
+.proj-card:hover{
+  transform:translateY(-8px);
+  border-color:var(--border-h);
+  box-shadow:0 20px 50px rgba(0,0,0,.5), 0 0 30px rgba(0,229,255,.08);
+}
+
+@keyframes cardIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.proj-card:nth-child(1){animation-delay:.05s;}
+.proj-card:nth-child(2){animation-delay:.1s;}
+.proj-card:nth-child(3){animation-delay:.15s;}
+.proj-card:nth-child(4){animation-delay:.2s;}
+.proj-card:nth-child(5){animation-delay:.25s;}
+.proj-card:nth-child(6){animation-delay:.3s;}
+.proj-card:nth-child(7){animation-delay:.35s;}
+.proj-card:nth-child(8){animation-delay:.4s;}
+.proj-card:nth-child(9){animation-delay:.45s;}
+
+/* color accent bar per card */
+.proj-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--card-accent, linear-gradient(90deg,var(--accent),var(--purple)));
+  transition:.3s;
+}
+
+/* ── VISUAL AREA ── */
+.proj-visual{
+  height:160px;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  background:var(--card2);
+}
+
+.proj-visual svg{position:relative;z-index:2;}
+
+/* pulsing background glow */
+.proj-visual::after{
+  content:'';
+  position:absolute;
+  width:120px;height:120px;
+  border-radius:50%;
+  background:radial-gradient(circle,var(--vis-color,rgba(0,229,255,.15)),transparent 70%);
+  animation:visPulse 3s ease-in-out infinite;
+}
+@keyframes visPulse{0%,100%{transform:scale(1);opacity:.7;}50%{transform:scale(1.2);opacity:1;}}
+
+/* ── CARD BODY ── */
+.proj-body{padding:20px;}
+.proj-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+.proj-tag{
+  font-family:'Orbitron';font-size:.58rem;letter-spacing:1px;
+  padding:3px 9px;border-radius:2px;
+}
+.tag-esp{background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.2);color:var(--accent);}
+.tag-ard{background:rgba(255,107,53,.08);border:1px solid rgba(255,107,53,.2);color:var(--accent2);}
+.tag-both{background:rgba(168,85,247,.08);border:1px solid rgba(168,85,247,.2);color:var(--purple);}
+
+.proj-title{
+  font-family:'Orbitron';font-weight:700;font-size:.95rem;
+  color:var(--text);margin-bottom:8px;line-height:1.25;
+}
+.proj-desc{
+  color:var(--muted);font-size:.88rem;line-height:1.6;
+  margin-bottom:14px;
+}
+
+.proj-meta{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-top:12px;border-top:1px solid rgba(255,255,255,.05);
+}
+.proj-time{font-size:.78rem;color:var(--muted);}
+.proj-time span{color:var(--text);font-weight:600;}
+
+.proj-arrow{
+  width:32px;height:32px;border-radius:6px;
+  background:rgba(0,229,255,.08);
+  border:1px solid rgba(0,229,255,.2);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--accent);font-size:.9rem;
+  transition:.25s;
+}
+.proj-card:hover .proj-arrow{background:var(--accent);color:var(--bg);}
+
+/* ── HIDDEN — shown via modal ── */
+.proj-card[data-hidden="true"]{display:none;}
+
+/* ── COMPONENTS SECTION ── */
+.components-section{
+  background:linear-gradient(180deg,var(--bg),var(--surface));
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:70px 24px;
+}
+.components-inner{max-width:1200px;margin:0 auto;}
+
+.section-eyebrow{
+  font-family:'Orbitron';font-size:.65rem;letter-spacing:5px;
+  text-transform:uppercase;color:var(--purple);margin-bottom:8px;
+}
+.section-title{
+  font-family:'Orbitron';font-weight:900;
+  font-size:clamp(1.5rem,3.5vw,2.2rem);
+  color:var(--text);margin-bottom:40px;
+}
+.section-title span{color:var(--accent);}
+
+.comp-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+  gap:14px;
+}
+.comp-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:18px 14px;
+  text-align:center;transition:.3s;cursor:default;
+}
+.comp-card:hover{
+  border-color:var(--border-h);
+  background:rgba(0,229,255,.04);
+  transform:translateY(-4px);
+  box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+.comp-icon{font-size:1.8rem;margin-bottom:10px;}
+.comp-name{font-family:'Orbitron';font-size:.68rem;color:var(--text);letter-spacing:1px;margin-bottom:4px;}
+.comp-price{color:var(--accent2);font-weight:700;font-size:.85rem;}
+.comp-note{color:var(--muted);font-size:.72rem;margin-top:2px;}
+
+/* ── CODE TERMINAL SECTION ── */
+.terminal-section{
+  max-width:1200px;margin:0 auto;
+  padding:70px 24px;
+}
+.terminal-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:24px;
+}
+@media(max-width:720px){.terminal-grid{grid-template-columns:1fr;}}
+
+.terminal{
+  background:#0a0d18;
+  border:1px solid var(--border);
+  border-radius:12px;overflow:hidden;
+}
+.term-bar{
+  display:flex;align-items:center;gap:8px;
+  padding:12px 16px;
+  background:#0c1020;
+  border-bottom:1px solid var(--border);
+}
+.term-dot{width:10px;height:10px;border-radius:50%;}
+.term-dot.r{background:#ff5f57;}
+.term-dot.y{background:#febc2e;}
+.term-dot.g{background:#28c840;}
+.term-title{
+  flex:1;text-align:center;
+  font-family:'JetBrains Mono';font-size:.72rem;
+  color:var(--muted);letter-spacing:1px;
+}
+.term-tag{
+  font-family:'Orbitron';font-size:.58rem;
+  padding:2px 8px;border-radius:2px;
+  background:rgba(0,229,255,.08);border:1px solid var(--border);
+  color:var(--accent);
+}
+.term-body{
+  padding:20px;
+  font-family:'JetBrains Mono';font-size:.82rem;
+  line-height:1.75;
+  overflow-x:auto;
+}
+.term-body .ln{color:#2a3a5a;margin-right:16px;user-select:none;}
+.kw{color:#c792ea;}
+.fn{color:#82aaff;}
+.str{color:#c3e88d;}
+.num{color:#f78c6c;}
+.cm{color:#546e7a;font-style:italic;}
+.op{color:#89ddff;}
+.var{color:#eeffff;}
+.inc{color:#ffcb6b;}
+
+/* ── NEWSLETTER CTA ── */
+.cta-section{
+  text-align:center;
+  padding:80px 24px;
+  position:relative;overflow:hidden;
+  background:linear-gradient(180deg,var(--surface),var(--bg));
+}
+.cta-section::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at center bottom,rgba(168,85,247,.08),transparent 65%);
+}
+.cta-inner{position:relative;z-index:2;max-width:600px;margin:0 auto;}
+.cta-section h2{
+  font-family:'Orbitron';font-weight:900;
+  font-size:clamp(1.6rem,4vw,2.5rem);
+  margin-bottom:14px;
+}
+.cta-section h2 span{color:var(--purple);}
+.cta-section p{color:var(--muted);font-size:1rem;line-height:1.7;margin-bottom:32px;}
+
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+.cta-btn-primary{
+  padding:14px 32px;
+  background:linear-gradient(90deg,#1fbe5a,#25d366);
+  border:none;border-radius:6px;
+  color:#fff;font-family:'Orbitron';font-size:.78rem;
+  font-weight:700;letter-spacing:2px;cursor:pointer;
+  text-decoration:none;
+  display:inline-flex;align-items:center;gap:8px;
+  transition:.3s;
+  box-shadow:0 4px 24px rgba(37,211,102,.3);
+}
+.cta-btn-primary:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(37,211,102,.45);}
+
+.cta-btn-secondary{
+  padding:14px 32px;
+  background:transparent;
+  border:1px solid rgba(168,85,247,.4);
+  border-radius:6px;
+  color:var(--purple);font-family:'Orbitron';font-size:.78rem;
+  font-weight:700;letter-spacing:2px;cursor:pointer;
+  text-decoration:none;
+  display:inline-flex;align-items:center;gap:8px;
+  transition:.3s;
+}
+.cta-btn-secondary:hover{background:rgba(168,85,247,.08);transform:translateY(-3px);}
+
+/* ── PROJECT MODAL ── */
+.overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.85);
+  backdrop-filter:blur(10px);
+  display:none;align-items:center;justify-content:center;
+  z-index:9990;padding:20px;
+}
+.overlay.open{display:flex;}
+
+.pmodal{
+  background:var(--card2);
+  border:1px solid var(--border-h);
+  border-radius:16px;
+  width:min(640px,100%);
+  max-height:85vh;overflow-y:auto;
+  animation:modalIn .3s ease both;
+  position:relative;
+}
+@keyframes modalIn{from{opacity:0;transform:scale(.93) translateY(16px);}to{opacity:1;transform:scale(1) translateY(0);}}
+
+.pmodal-visual{
+  height:180px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--card);
+  border-bottom:1px solid var(--border);
+  position:relative;overflow:hidden;
+  border-radius:16px 16px 0 0;
+}
+.pmodal-close{
+  position:absolute;top:14px;right:14px;
+  width:34px;height:34px;border-radius:8px;
+  background:rgba(0,0,0,.5);border:1px solid var(--border);
+  color:var(--muted);font-size:1.1rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:.2s;z-index:10;
+}
+.pmodal-close:hover{color:var(--text);background:rgba(255,255,255,.1);}
+
+.pmodal-body{padding:28px;}
+.pmodal-title{font-family:'Orbitron';font-weight:900;font-size:1.3rem;color:var(--text);margin-bottom:10px;}
+.pmodal-desc{color:var(--muted);font-size:.95rem;line-height:1.7;margin-bottom:20px;}
+
+.pmodal-steps{display:flex;flex-direction:column;gap:10px;margin-bottom:24px;}
+.step{
+  display:flex;gap:14px;align-items:flex-start;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:8px;padding:14px;
+}
+.step-num{
+  width:26px;height:26px;flex-shrink:0;
+  border-radius:6px;background:rgba(0,229,255,.1);
+  border:1px solid rgba(0,229,255,.25);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Orbitron';font-size:.7rem;color:var(--accent);font-weight:700;
+}
+.step-text{font-size:.88rem;color:var(--muted);line-height:1.55;}
+.step-text strong{color:var(--text);}
+
+.pmodal-parts{margin-bottom:24px;}
+.pmodal-parts h4{font-family:'Orbitron';font-size:.72rem;color:var(--accent);letter-spacing:2px;margin-bottom:12px;}
+.parts-list{display:flex;flex-wrap:wrap;gap:8px;}
+.part{
+  background:rgba(0,229,255,.06);border:1px solid rgba(0,229,255,.15);
+  color:var(--text);padding:5px 12px;border-radius:4px;font-size:.82rem;
+}
+
+.pmodal-footer{
+  display:flex;gap:10px;
+  border-top:1px solid var(--border);
+  padding-top:20px;
+}
+.pmodal-btn{
+  flex:1;padding:13px;border-radius:8px;cursor:pointer;
+  font-family:'Orbitron';font-size:.7rem;font-weight:700;letter-spacing:2px;
+  transition:.25s;text-decoration:none;text-align:center;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.pmodal-btn.primary{background:linear-gradient(90deg,#1fbe5a,#25d366);border:none;color:#fff;box-shadow:0 4px 20px rgba(37,211,102,.25);}
+.pmodal-btn.primary:hover{box-shadow:0 6px 28px rgba(37,211,102,.45);transform:translateY(-1px);}
+.pmodal-btn.secondary{background:transparent;border:1px solid var(--border-h);color:var(--accent);}
+.pmodal-btn.secondary:hover{background:rgba(0,229,255,.06);}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--surface);
+  border-top:1px solid var(--border);
+  text-align:center;padding:28px 24px;
+}
+footer p{color:var(--muted);font-size:.82rem;letter-spacing:.5px;}
+footer strong{color:var(--accent);font-family:'Orbitron';}
+.footer-links{display:flex;gap:20px;justify-content:center;margin-bottom:10px;list-style:none;}
+.footer-links a{color:var(--muted);text-decoration:none;font-size:.8rem;transition:.2s;}
+.footer-links a:hover{color:var(--accent);}
+
+@media(max-width:680px){}
+
+/* ── MENU ── */
+.menu-btn{position:fixed;top:20px;right:24px;width:44px;height:44px;border-radius:10px;background:rgba(11,15,30,.85);border:1px solid rgba(0,229,255,.15);backdrop-filter:blur(16px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;z-index:9100;transition:.25s;}
+.menu-btn:hover{border-color:rgba(0,229,255,.4);box-shadow:var(--glow);}
+.menu-btn span{display:block;width:5px;height:5px;border-radius:50%;background:var(--accent);transition:.3s;}
+.menu-btn.open span{background:var(--accent2);}
+.nav-logo{position:fixed;top:18px;left:24px;font-family:'Orbitron';font-weight:900;font-size:1rem;color:var(--accent);letter-spacing:2px;text-shadow:var(--glow);text-decoration:none;z-index:9100;}
+.nav-logo em{color:var(--accent2);font-style:normal;}
+.menu-overlay{position:fixed;inset:0;background:rgba(5,7,15,.95);backdrop-filter:blur(22px);z-index:9090;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s ease;}
+.menu-overlay.open{opacity:1;pointer-events:all;}
+.menu-items{list-style:none;text-align:center;}
+.menu-items a{display:block;padding:14px 60px;font-family:'Orbitron';font-size:clamp(.9rem,2.8vw,1.7rem);font-weight:700;letter-spacing:4px;color:rgba(121,134,168,.7);text-decoration:none;transition:.3s;position:relative;}
+.menu-items a::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:0;height:2px;background:var(--accent);transition:.3s;}
+.menu-items a:hover{color:var(--accent);padding-left:80px;}
+.menu-items a:hover::before{width:28px;}
+.menu-items a.menu-active{color:var(--accent);}
+.menu-num{font-size:.55rem;color:rgba(121,134,168,.5);letter-spacing:3px;margin-right:10px;font-family:'Share Tech Mono',monospace;}
+.menu-social-row{position:absolute;bottom:32px;display:flex;gap:20px;font-family:monospace;font-size:.72rem;color:rgba(121,134,168,.6);}
+.menu-social-row a{color:rgba(121,134,168,.6);text-decoration:none;transition:.2s;}
+.menu-social-row a:hover{color:var(--accent);}
+#menuParts{position:absolute;inset:0;pointer-events:none;}
+
+</style>
+</head>
+<body>
+<!-- LOGO -->
+<a class="nav-logo" href="index.html">TECH<em>BITS</em>.MA</a>
+
+<!-- MENU BTN -->
+<div class="menu-btn" id="menuBtn" onclick="toggleMenu()">
+  <span></span><span></span><span></span>
+</div>
+
+<!-- MENU OVERLAY -->
+<div class="menu-overlay" id="menuOverlay">
+  <canvas id="menuParts"></canvas>
+  <ul class="menu-items">
+    <li><a href="index.html"><span class="menu-num">01 /</span>ACCUEIL</a></li>
+    <li><a href="esp32.html"><span class="menu-num">02 /</span>ESP32</a></li>
+    <li><a href="arduino.html"><span class="menu-num">03 /</span>ARDUINO</a></li>
+    <li><a href="projets.html"><span class="menu-num">04 /</span>PROJETS ←</a></li>
+    <li><a href="bundles.html"><span class="menu-num">05 /</span>KITS</a></li>
+    <li><a href="lab.html"><span class="menu-num">06 /</span>FUTURE LAB</a></li>
+    <li><a href="about.html" class="menu-active"><span class="menu-num">07 /</span>À PROPOS</a></li>
+  </ul>
+  <div class="menu-social-row">
+    <a href="https://wa.me/212676146153" target="_blank">WHATSAPP</a>
+    <span style="opacity:.3">·</span>
+    <a href="mailto:techbits08@gmail.com">EMAIL</a>
+    <span style="opacity:.3">·</span>
+    <span>🇲🇦 MAROC</span>
+  </div>
+</div>
+
+
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"><canvas id="particleCanvas"></canvas></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow"><div class="dot"></div>TECHBITS LAB — MAROC</div>
+    <h1>
+      <span class="c1">Projets</span> &amp;<br>
+      <span class="c2">Tutoriels</span><br>
+      <span class="c3">Open Source</span>
+    </h1>
+    <p class="hero-sub">Découvrez des projets réels réalisables avec vos composants TechBits. Du débutant à l'expert — code, schémas et liste de pièces inclus.</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">12+</div><div class="stat-label">Projets</div></div>
+      <div class="stat"><div class="stat-num">3</div><div class="stat-label">Niveaux</div></div>
+      <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Gratuit</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filter('all',this)">TOUT</button>
+  <button class="filter-btn" onclick="filter('esp32',this)">ESP32</button>
+  <button class="filter-btn" onclick="filter('arduino',this)">ARDUINO</button>
+  <button class="filter-btn" onclick="filter('easy',this)">DÉBUTANT</button>
+  <button class="filter-btn" onclick="filter('medium',this)">INTERMÉDIAIRE</button>
+  <button class="filter-btn" onclick="filter('hard',this)">AVANCÉ</button>
+</div>
+
+<!-- PROJECTS GRID -->
+<div class="projects" id="projectsGrid">
+
+  <!-- 1 -->
+  <div class="proj-card" data-cat="esp32 easy" style="--card-accent:linear-gradient(90deg,#00e5ff,#25d366)" onclick="openModal(0)">
+    <div class="proj-visual" style="--vis-color:rgba(0,229,255,.15)">
+      <svg width="100" height="90" viewBox="0 0 100 90">
+        <rect x="20" y="20" width="60" height="50" rx="4" fill="#0d1a10" stroke="#00e5ff" stroke-width="1"/>
+        <circle cx="50" cy="45" r="14" fill="none" stroke="#00e5ff" stroke-width="1.5"/>
+        <circle cx="50" cy="45" r="8"  fill="none" stroke="#00e5ff" stroke-width=".8" stroke-dasharray="3,2"/>
+        <text x="50" y="49" text-anchor="middle" fill="#00e5ff" font-size="6" font-family="monospace">WiFi</text>
+        <!-- signal arcs -->
+        <path d="M 72 38 Q 80 32 72 26" stroke="#39ff14" stroke-width="1.8" fill="none"/>
+        <path d="M 72 38 Q 86 30 72 22" stroke="#39ff14" stroke-width="1.1" fill="none" opacity=".5"/>
+        <circle cx="20" cy="20" r="3" fill="#39ff14" opacity=".8">
+          <animate attributeName="opacity" values="0.8;0.2;0.8" dur="1.5s" repeatCount="indefinite"/>
+        </circle>
+      </svg>
+    </div>
+    <div class="proj-body">
+      <div class="proj-tags">
+        <span class="proj-tag tag-esp">ESP32</span>
+        <div class="diff easy">● DÉBUTANT</div>
+      </div>
+      <div class="proj-title">Station Météo WiFi</div>
+      <div class="proj-desc">Capteur DHT22 + écran OLED. Affiche temp/humidité en temps réel et envoie les données vers un serveur.</div>
+      <div class="proj-meta">
+        <div class="proj-time">Durée : <span>2h</span></div>
+        <div class="proj-arrow">→</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="proj-card" data-cat="arduino easy" style="--card-accent:linear-gradient(90deg,#ff6b35,#fbbf24)" onclick="openModal(1)">
+    <div class="proj-visual" style="--vis-color:rgba(255,107,53,.15)">
+      <svg width="110" height="90" viewBox="0 0 110 90">
+        <rect x="15" y="30" width="80" height="40" rx="3" fill="#1a1010" stroke="#ff6b35" stroke-width="1"/>
+        <!-- 7-segment display mockup -->
+        <rect x="25" y="38" width="10" height="3" rx="1" fill="#ff6b35" opacity=".9"/>
+        <rect x="35" y="38" width="3" height="10" rx="1" fill="#ff6b35" opacity=".6"/>
+        <rect x="35" y="50" width="3" height="10" rx="1" fill="#ff6b35" opacity=".9"/>
+        <rect x="25" y="48" width="10" height="3" rx="1" fill="#ff6b35" opacity=".7"/>
+        <rect x="22" y="38" width="3" height="10" rx="1" fill="#ff6b35" opacity=".4"/>
+        <rect x="22" y="50" width="3" height="10" rx="1" fill="#ff6b35" opacity=".9"/>
+        <rect x="25" y="61" width="10" height="3" rx="1" fill="#ff6b35" opacity=".6"/>
+        <!-- colon -->
+        <circle cx="47" cy="46" r="2" fill="#ff6b35"/>
+        <circle cx="47" cy="54" r="2" fill="#ff6b35"/>
+        <!-- second digit -->
+        <rect x="55" y="38" width="10" height="3" rx="1" fill="#ff6b35" opacity=".8"/>
+        <rect x="65" y="38" width="3" height="10" rx="1" fill="#ff6b35" opacity=".9"/>
+        <rect x="65" y="50" width="3" height="10" rx="1" fill="#ff6b35" opacity=".5"/>
+        <rect x="55" y="48" width="10" height="3" rx="1" fill="#ff6b35" opacity=".9"/>
+        <rect x="52" y="38" width="3" height="10" rx="1" fill="#ff6b35" opacity=".7"/>
+        <rect x="52" y="50" width="3" height="10" rx="1" fill="#ff6b35" opacity=".3"/>
+        <rect x="55" y="61" width="10" height="3" rx="1" fill="#ff6b35" opacity=".9"/>
+      </svg>
+    </div>
+    <div class="proj-body">
+      <div class="proj-tags">
+        <span class="proj-tag tag-ard">ARDUINO</span>
+        <div class="diff easy">● DÉBUTANT</div>
+      </div>
+      <div class="proj-title">Horloge Numérique</div>
+      <div class="proj-desc">Module RTC DS3231 + afficheur 7 segments 4 digits. Heure précise même sans courant.</div>
+      <div class="proj-meta">
+        <div class="proj-time">Durée : <span>1h30</span></div>
+        <div class="proj-arrow">→</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="proj-card" data-cat="esp32 medium" style="--card-accent:linear-gradient(90deg,#a855f7,#00e5ff)" onclick="openModal(2)">
+    <div class="proj-visual" style="--vis-color:rgba(168,85,247,.15)">
+      <svg width="110" height="90" viewBox="0 0 110 90">
+        <!-- house outline -->
+        <polygon points="55,12 18,40 22,40 22,72 88,72 88,40 92,40" fill="none" stroke="#a855f7" stroke-width="1.5" stroke-linejoin="round"/>
+        <!-- door -->
+        <rect x="47" y="54" width="16" height="18" rx="2" fill="#1a0f2a" stroke="#a855f7" stroke-width="1"/>
+        <!-- window -->
+        <rect x="28" y="46" width="14" height="12" rx="1" fill="#1a0f2a" stroke="#a855f7" stroke-width=".8"/>
+        <line x1="35" y1="46" x2="35" y2="58" stroke="#a855f7" stroke-width=".5"/>
+        <line x1="28" y1="52" x2="42" y2="52" stroke="#a855f7" stroke-width=".5"/>
+        <!-- window glow -->
+        <rect x="29" y="47" width="5" height="5" fill="#a855f7" opacity=".4">
+          <animate attributeName="opacity" values="0.4;0.8;0.4" dur="2.5s" repeatCount="indefinite"/>
+        </rect>
+        <!-- wifi signal from house -->
+        <path d="M 72 30 Q 80 25 72 20" stroke="#00e5ff" stroke-width="1.5" fill="none" opacity=".8"/>
+        <path d="M 72 30 Q 85 22 72 14" stroke="#00e5ff" stroke-width="1" fill="none" opacity=".4"/>
+      </svg>
+    </div>
+    <div class="proj-body">
+      <div class="proj-tags">
+        <span class="proj-tag tag-esp">ESP32</span>
+        <div class="diff medium">● INTERMÉDIAIRE</div>
+      </div>
+      <div class="proj-title">Domotique Smart Home</div>
+      <div class="proj-desc">Contrôlez lumières et prises via une interface web. Compatible Home Assistant et MQTT.</div>
+      <div class="proj-meta">
+        <div class="proj-time">Durée : <span>4h</span></div>
+        <div class="proj-arrow">→</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="proj-card" data-cat="arduino medium" style="--card-accent:linear-gradient(90deg,#ff6b35,#a855f7)" onclick="openModal(3)">
+    <div class="proj-visual" style="--vis-color:rgba(255,107,53,.12)">
+      <svg width="110" height="90" viewBox="0 0 110 90">
+        <!-- robot body -->
+        <rect x="35" y="35" width="40" height="35" rx="4" fill="#1a1010" stroke="#ff6b35" stroke-width="1.2"/>
+        <!-- head -->
+        <rect x="40" y="20" width="30" height="18" rx="3" fill="#1a1010" stroke="#ff6b35" stroke-width="1"/>
+        <!-- eyes -->
+        <circle cx="50" cy="29" r="4" fill="#ff6b35" opacity=".7">
+          <animate attributeName="opacity" values="0.7;1;0.7" dur="2s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="60" cy="29" r="4" fill="#ff6b35" opacity=".5">
+          <animate attributeName="opacity" values="0.5;0.9;0.5" dur="2s" begin="0.3s" repeatCount="indefinite"/>
+        </circle>
+        <!-- wheels -->
+        <circle cx="42" cy="72" r="5" fill="none" stroke="#ff6b35" stroke-width="1.2"/>
+        <circle cx="68" cy="72" r="5" fill="none" stroke="#ff6b35" stroke-width="1.2"/>
+        <!-- arms -->
+        <line x1="35" y1="45" x2="20" y2="55" stroke="#ff6b35" stroke-width="1.5"/>
+        <line x1="75" y1="45" x2="90" y2="55" stroke="#ff6b35" stroke-width="1.5"/>
+        <!-- IR sensors -->
+        <circle cx="18" cy="57" r="3" fill="#fbbf24" opacity=".8"/>
+        <circle cx="92" cy="57" r="3" fill="#fbbf24" opacity=".8"/>
+      </svg>
+    </div>
+    <div class="proj-body">
+      <div class="proj-tags">
+        <span class="proj-tag tag-ard">ARDUINO</span>
+        <div class="diff medium">● INTERMÉDIAIRE</div>
+      </div>
+      <div class="proj-title">Robot Suiveur de Ligne</div>
+      <div class="proj-desc">2 moteurs DC + capteurs IR. Suit une ligne noire automatiquement avec algorithme PID.</div>
+      <div class="proj-meta">
+        <div class="proj-time">Durée : <span>5h</span></div>
+        <div class="proj-arrow">→</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="proj-card" data-cat="esp32 hard" style="--card-accent:linear-gradient(90deg,#00e5ff,#ff6b35)" onclick="openModal(4)">
+    <div class="proj-visual" style="--vis-color:rgba(0,229,255,.1)">
+      <svg width="110" height="90" viewBox="0 0 110 90">
+        <!-- camera body -->
+        <rect x="25" y="28" width="60" height="42" rx="5" fill="#0a1018" stroke="#00e5ff" stroke-width="1.2"/>
+        <!-- lens -->
+        <circle cx="55" cy="49" r="14" fill="#0a0d14" stroke="#00e5ff" stroke-width="1"/>
+        <circle cx="55" cy="49" r="9"  fill="#060810" stroke="#00e5ff" stroke-width=".7" opacity=".7"/>
+        <circle cx="55" cy="49" r="5"  fill="#020408" stroke="#00e5ff" stroke-width=".5" opacity=".5"/>
+        <!-- flash LED -->
+        <circle cx="76" cy="36" r="4" fill="#fbbf24" opacity=".6">
+          <animate attributeName="opacity" values="0.6;1;0.6" dur="3s" repeatCount="indefinite"/>
+        </circle>
+        <!-- record dot -->
+        <circle cx="34" cy="36" r="3" fill="#ff5050" opacity=".8">
+          <animate attributeName="opacity" values="0.8;0.1;0.8" dur="1s" repeatCount="indefinite"/>
+        </circle>
+        <!-- WiFi label -->
+        <text x="55" y="82" text-anchor="middle" fill="#00e5ff" font-size="6" font-family="monospace">LIVE STREAM</text>
+      </svg>
+    </div>
+    <div class="proj-body">
+      <div class="proj-tags">
+        <span class="proj-tag tag-esp">ESP32-CAM</span>
+        <div class="diff hard">● AVANCÉ</div>
+      </div>
+      <div class="proj-title">Caméra de Surveillance</div>
+      <div class="proj-desc">Stream vidéo en direct via WiFi depuis n'importe où dans le monde. Détection de mouvement incluse.</div>
+      <div class="proj-meta">
+        <div class="proj-time">Durée : <span>6h</span></div>
+        <div class="proj-arrow">→</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6 -->
+  <div class="proj-card" data-cat="arduino easy" style="--card-accent:linear-gradient(90deg,#fbbf24,#ff6b35)" onclick="openModal(5)">
+    <div class="proj-visual" style="--vis-color:rgba(251,191,36,.12)">
+      <svg width="110" height="90" viewBox="0 0 110 90">
+        <!-- soil pot -->
+        <polygon points="40,70 35,45 75,45 70,70" fill="#2a1a08" stroke="#fbbf24" stroke-width="1"/>
+        <!-- plant stem -->
+        <line x1="55" y1="45" x2="55" y2="22" stroke="#39ff14" stroke-width="2"/>
+        <!-- leaves -->
+        <ellipse cx="45" cy="30" rx="12" ry="6" fill="#0a2008" stroke="#39ff14" stroke-width="1" transform="rotate(-25,45,30)"/>
+        <ellipse cx="65" cy="26" rx="12" ry="6" fill="#0a2008" stroke="#39ff14" stroke-width="1" transform="rotate(25,65,26)"/>
+        <!-- moisture sensor -->
+        <rect x="62" y="48" width="4" height="15" rx="1" fill="#fbbf24" opacity=".8"/>
+        <rect x="66" y="48" width="4" height="15" rx="1" fill="#fbbf24" opacity=".6"/>
+        <!-- water drops -->
+        <ellipse cx="30" cy="58" rx="3" ry="4" fill="#00e5ff" opacity=".6">
+          <animate attributeName="cy" values="54;62;54" dur="2s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.6;0;0.6" dur="2s" repeatCount="indefinite"/>
+        </ellipse>
+      </svg>
+    </div>
+    <div class="proj-body">
+      <div class="proj-tags">
+        <span class="proj-tag tag-ard">ARDUINO</span>
+        <div class="diff easy">● DÉBUTANT</div>
+      </div>
+      <div class="proj-title">Arrosage Automatique</div>
+      <div class="proj-desc">Capteur d'humidité du sol + pompe mini. Arrose automatiquement quand le sol est sec.</div>
+      <div class="proj-meta">
+        <div class="proj-time">Durée : <span>2h</span></div>
+        <div class="proj-arrow">→</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7 -->
+  <div class="proj-card" data-cat="esp32 medium" style="--card-accent:linear-gradient(90deg,#39ff14,#00e5ff)" onclick="openModal(6)">
+    <div class="proj-visual" style="--vis-color:rgba(57,255,20,.1)">
+      <svg width="110" height="90" viewBox="0 0 110 90">
+        <!-- bar chart -->
+        <rect x="20" y="60" width="12" height="18" rx="1" fill="#39ff14" opacity=".8"/>
+        <rect x="36" y="48" width="12" height="30" rx="1" fill="#39ff14" opacity=".6"/>
+        <rect x="52" y="38" width="12" height="40" rx="1" fill="#00e5ff" opacity=".8"/>
+        <rect x="68" y="52" width="12" height="26" rx="1" fill="#00e5ff" opacity=".6"/>
+        <rect x="84" y="42" width="12" height="36" rx="1" fill="#39ff14" opacity=".7"/>
+        <!-- axes -->
+        <line x1="16" y1="78" x2="100" y2="78" stroke="#2a4a2a" stroke-width="1"/>
+        <line x1="16" y1="16" x2="16" y2="78" stroke="#2a4a2a" stroke-width="1"/>
+        <!-- cloud icon -->
+        <path d="M 42 22 Q 42 14 50 14 Q 58 14 58 22 Q 64 22 64 28 Q 64 34 58 34 L 42 34 Q 36 34 36 28 Q 36 22 42 22" fill="#0a1020" stroke="#00e5ff" stroke-width="1"/>
+        <text x="50" y="30" text-anchor="middle" fill="#00e5ff" font-size="6" font-family="monospace">MQTT</text>
+      </svg>
+    </div>
+    <div class="proj-body">
+      <div class="proj-tags">
+        <span class="proj-tag tag-esp">ESP32</span>
+        <div class="diff medium">● INTERMÉDIAIRE</div>
+      </div>
+      <div class="proj-title">Dashboard IoT Cloud</div>
+      <div class="proj-desc">Envoi de données vers MQTT Broker + dashboard Grafana. Monitoring en temps réel.</div>
+      <div class="proj-meta">
+        <div class="proj-time">Durée : <span>5h</span></div>
+        <div class="proj-arrow">→</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8 -->
+  <div class="proj-card" data-cat="arduino hard" style="--card-accent:linear-gradient(90deg,#a855f7,#ff6b35)" onclick="openModal(7)">
+    <div class="proj-visual" style="--vis-color:rgba(168,85,247,.12)">
+      <svg width="110" height="90" viewBox="0 0 110 90">
+        <!-- piano keys -->
+        <rect x="15" y="30" width="10" height="35" rx="1" fill="#eee" stroke="#555" stroke-width=".5"/>
+        <rect x="27" y="30" width="10" height="35" rx="1" fill="#eee" stroke="#555" stroke-width=".5"/>
+        <rect x="39" y="30" width="10" height="35" rx="1" fill="#eee" stroke="#555" stroke-width=".5"/>
+        <rect x="51" y="30" width="10" height="35" rx="1" fill="#eee" stroke="#555" stroke-width=".5"/>
+        <rect x="63" y="30" width="10" height="35" rx="1" fill="#eee" stroke="#555" stroke-width=".5"/>
+        <rect x="75" y="30" width="10" height="35" rx="1" fill="#eee" stroke="#555" stroke-width=".5"/>
+        <rect x="87" y="30" width="10" height="35" rx="1" fill="#eee" stroke="#555" stroke-width=".5"/>
+        <!-- black keys -->
+        <rect x="22" y="30" width="7" height="22" rx="1" fill="#111"/>
+        <rect x="34" y="30" width="7" height="22" rx="1" fill="#111"/>
+        <rect x="58" y="30" width="7" height="22" rx="1" fill="#111"/>
+        <rect x="70" y="30" width="7" height="22" rx="1" fill="#111"/>
+        <rect x="82" y="30" width="7" height="22" rx="1" fill="#111"/>
+        <!-- active key glow -->
+        <rect x="39" y="30" width="10" height="35" rx="1" fill="#a855f7" opacity=".5">
+          <animate attributeName="opacity" values="0;0.5;0" dur="1.5s" repeatCount="indefinite"/>
+        </rect>
+        <!-- sound waves -->
+        <path d="M 55 18 Q 60 14 55 10" stroke="#a855f7" stroke-width="1.5" fill="none"/>
+        <path d="M 55 18 Q 65 12 55 6"  stroke="#a855f7" stroke-width="1"   fill="none" opacity=".5"/>
+      </svg>
+    </div>
+    <div class="proj-body">
+      <div class="proj-tags">
+        <span class="proj-tag tag-ard">ARDUINO</span>
+        <div class="diff hard">● AVANCÉ</div>
+      </div>
+      <div class="proj-title">Piano MIDI USB</div>
+      <div class="proj-desc">Clavier 8 touches avec buzzer piézo et communication MIDI USB vers DAW (GarageBand, etc).</div>
+      <div class="proj-meta">
+        <div class="proj-time">Durée : <span>7h</span></div>
+        <div class="proj-arrow">→</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9 -->
+  <div class="proj-card" data-cat="esp32 hard" style="--card-accent:linear-gradient(90deg,#ff6b35,#a855f7,#00e5ff)" onclick="openModal(8)">
+    <div class="proj-visual" style="--vis-color:rgba(255,107,53,.1)">
+      <svg width="110" height="90" viewBox="0 0 110 90">
+        <!-- OLED screen -->
+        <rect x="25" y="20" width="60" height="40" rx="3" fill="#050810" stroke="#00e5ff" stroke-width="1.2"/>
+        <rect x="30" y="25" width="50" height="30" rx="2" fill="#030609"/>
+        <!-- face on screen -->
+        <circle cx="55" cy="40" r="10" fill="none" stroke="#00e5ff" stroke-width=".8"/>
+        <circle cx="51" cy="37" r="2"  fill="#00e5ff"/>
+        <circle cx="59" cy="37" r="2"  fill="#00e5ff"/>
+        <path d="M 50 43 Q 55 48 60 43" stroke="#00e5ff" stroke-width="1" fill="none"/>
+        <!-- controls -->
+        <circle cx="35" cy="70" r="6" fill="#1a0a08" stroke="#ff6b35" stroke-width="1"/>
+        <circle cx="55" cy="70" r="6" fill="#1a0a08" stroke="#ff6b35" stroke-width="1"/>
+        <circle cx="75" cy="70" r="6" fill="#1a0a08" stroke="#ff6b35" stroke-width="1"/>
+        <text x="35" y="74" text-anchor="middle" fill="#ff6b35" font-size="6">A</text>
+        <text x="55" y="74" text-anchor="middle" fill="#ff6b35" font-size="6">B</text>
+        <text x="75" y="74" text-anchor="middle" fill="#ff6b35" font-size="6">↺</text>
+      </svg>
+    </div>
+    <div class="proj-body">
+      <div class="proj-tags">
+        <span class="proj-tag tag-both">ESP32 + OLED</span>
+        <div class="diff hard">● AVANCÉ</div>
+      </div>
+      <div class="proj-title">Console de Jeu Rétro</div>
+      <div class="proj-desc">Mini console avec écran OLED 128×64 + 3 boutons. Jeux Snake, Pong et Tetris embarqués.</div>
+      <div class="proj-meta">
+        <div class="proj-time">Durée : <span>8h</span></div>
+        <div class="proj-arrow">→</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /projects -->
+
+<!-- CODE TERMINALS -->
+<div class="terminal-section">
+  <div style="max-width:1200px;margin:0 auto 32px;">
+    <p class="section-eyebrow">EXEMPLES DE CODE</p>
+    <h2 class="section-title">Démarrez en <span>30 secondes</span></h2>
+  </div>
+  <div class="terminal-grid">
+
+    <div class="terminal">
+      <div class="term-bar">
+        <div class="term-dot r"></div><div class="term-dot y"></div><div class="term-dot g"></div>
+        <div class="term-title">esp32_blink.ino</div>
+        <div class="term-tag">ESP32</div>
+      </div>
+      <div class="term-body">
+        <span class="cm">// LED clignotante — ESP32 DevKit</span><br>
+        <span class="cm">// TechBits.MA — Exemple débutant</span><br><br>
+        <span class="kw">const int</span> <span class="var">LED_PIN</span> <span class="op">=</span> <span class="num">2</span>;<br><br>
+        <span class="kw">void</span> <span class="fn">setup</span>() {<br>
+        &nbsp;&nbsp;<span class="fn">pinMode</span>(<span class="var">LED_PIN</span>, <span class="inc">OUTPUT</span>);<br>
+        &nbsp;&nbsp;<span class="fn">Serial</span>.<span class="fn">begin</span>(<span class="num">115200</span>);<br>
+        &nbsp;&nbsp;<span class="fn">Serial</span>.<span class="fn">println</span>(<span class="str">"TechBits — Prêt!"</span>);<br>
+        }<br><br>
+        <span class="kw">void</span> <span class="fn">loop</span>() {<br>
+        &nbsp;&nbsp;<span class="fn">digitalWrite</span>(<span class="var">LED_PIN</span>, <span class="inc">HIGH</span>);<br>
+        &nbsp;&nbsp;<span class="fn">delay</span>(<span class="num">500</span>);<br>
+        &nbsp;&nbsp;<span class="fn">digitalWrite</span>(<span class="var">LED_PIN</span>, <span class="inc">LOW</span>);<br>
+        &nbsp;&nbsp;<span class="fn">delay</span>(<span class="num">500</span>);<br>
+        }
+      </div>
+    </div>
+
+    <div class="terminal">
+      <div class="term-bar">
+        <div class="term-dot r"></div><div class="term-dot y"></div><div class="term-dot g"></div>
+        <div class="term-title">wifi_connect.ino</div>
+        <div class="term-tag">ESP32 WiFi</div>
+      </div>
+      <div class="term-body">
+        <span class="cm">// Connexion WiFi — ESP32</span><br>
+        <span class="cm">// TechBits.MA — Exemple IoT</span><br><br>
+        <span class="inc">#include</span> <span class="str">&lt;WiFi.h&gt;</span><br><br>
+        <span class="kw">const char*</span> <span class="var">ssid</span>     <span class="op">=</span> <span class="str">"VotreWiFi"</span>;<br>
+        <span class="kw">const char*</span> <span class="var">password</span> <span class="op">=</span> <span class="str">"MotDePasse"</span>;<br><br>
+        <span class="kw">void</span> <span class="fn">setup</span>() {<br>
+        &nbsp;&nbsp;<span class="fn">Serial</span>.<span class="fn">begin</span>(<span class="num">115200</span>);<br>
+        &nbsp;&nbsp;<span class="fn">WiFi</span>.<span class="fn">begin</span>(<span class="var">ssid</span>, <span class="var">password</span>);<br>
+        &nbsp;&nbsp;<span class="kw">while</span> (<span class="fn">WiFi</span>.<span class="fn">status</span>() <span class="op">!=</span> <span class="inc">WL_CONNECTED</span>)<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">delay</span>(<span class="num">500</span>);<br>
+        &nbsp;&nbsp;<span class="fn">Serial</span>.<span class="fn">println</span>(<span class="fn">WiFi</span>.<span class="fn">localIP</span>());<br>
+        }<br><br>
+        <span class="kw">void</span> <span class="fn">loop</span>() { }
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- COMPONENTS SECTION -->
+<div class="components-section">
+  <div class="components-inner">
+    <p class="section-eyebrow">COMPOSANTS RECOMMANDÉS</p>
+    <h2 class="section-title">Ce qu'il vous <span>faut</span></h2>
+    <div class="comp-grid">
+      <div class="comp-card"><div class="comp-icon">🔌</div><div class="comp-name">ESP32 DevKit</div><div class="comp-price">75 MAD</div><div class="comp-note">WiFi + BT</div></div>
+      <div class="comp-card"><div class="comp-icon">⚙️</div><div class="comp-name">Arduino Uno R3</div><div class="comp-price">85 MAD</div><div class="comp-note">Idéal débutant</div></div>
+      <div class="comp-card"><div class="comp-icon">📡</div><div class="comp-name">Capteur DHT22</div><div class="comp-price">~25 MAD</div><div class="comp-note">Temp + Humidité</div></div>
+      <div class="comp-card"><div class="comp-icon">🖥️</div><div class="comp-name">Écran OLED 0.96"</div><div class="comp-price">~35 MAD</div><div class="comp-note">128×64 I²C</div></div>
+      <div class="comp-card"><div class="comp-icon">🔋</div><div class="comp-name">Module Relais 5V</div><div class="comp-price">~20 MAD</div><div class="comp-note">Domotique</div></div>
+      <div class="comp-card"><div class="comp-icon">🕐</div><div class="comp-name">RTC DS3231</div><div class="comp-price">~30 MAD</div><div class="comp-note">Horloge précise</div></div>
+      <div class="comp-card"><div class="comp-icon">🚗</div><div class="comp-name">Driver L298N</div><div class="comp-price">~22 MAD</div><div class="comp-note">Contrôle moteur</div></div>
+      <div class="comp-card"><div class="comp-icon">📷</div><div class="comp-name">ESP32-CAM</div><div class="comp-price">~90 MAD</div><div class="comp-note">Caméra WiFi</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="cta-inner">
+    <h2>Prêt à <span>construire</span> ?</h2>
+    <p>Commandez vos composants maintenant et recevez-les sous 48h partout au Maroc. Notre équipe est disponible sur WhatsApp pour vous aider.</p>
+    <div class="cta-btns">
+      <a class="cta-btn-primary" href="https://wa.me/212676146153" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Commander sur WhatsApp
+      </a>
+      <a class="cta-btn-secondary" href="index.html">← Retour boutique</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <ul class="footer-links">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="esp32.html">ESP32</a></li>
+    <li><a href="arduino.html">Arduino</a></li>
+    <li><a href="projets.html">Projets</a></li>
+  </ul>
+  <p><strong>TECHBITS.MA</strong> · Composants électroniques · Maroc · 0676 14 61 53</p>
+</footer>
+
+<!-- PROJECT MODAL -->
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()">
+  <div class="pmodal" id="pmodal">
+    <div class="pmodal-visual" id="pmodalVisual">
+      <button class="pmodal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="pmodal-body">
+      <div class="proj-tags" id="pmodalTags"></div>
+      <div class="pmodal-title" id="pmodalTitle"></div>
+      <div class="pmodal-desc"  id="pmodalDesc"></div>
+      <div class="pmodal-parts">
+        <h4>🔩 COMPOSANTS NÉCESSAIRES</h4>
+        <div class="parts-list" id="pmodalParts"></div>
+      </div>
+      <div class="pmodal-steps" id="pmodalSteps"></div>
+      <div class="pmodal-footer">
+        <a class="pmodal-btn secondary" href="#" id="pmodalShop">🛒 Commander les pièces</a>
+        <a class="pmodal-btn primary"   href="https://wa.me/212676146153" target="_blank">📲 Aide WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════
+   PARTICLE BACKGROUND
+═══════════════════════════════════ */
+(function(){
+  const canvas = document.getElementById('particleCanvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+
+  function resize(){
+    W = canvas.width  = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  for(let i=0;i<60;i++){
+    particles.push({
+      x:Math.random()*1200,y:Math.random()*500,
+      vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,
+      r:Math.random()*1.5+.5,
+      a:Math.random()
+    });
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    particles.forEach(p=>{
+      p.x += p.vx; p.y += p.vy;
+      if(p.x<0)p.x=W; if(p.x>W)p.x=0;
+      if(p.y<0)p.y=H; if(p.y>H)p.y=0;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(0,229,255,${p.a*.4})`;
+      ctx.fill();
+    });
+    // lines between close particles
+    for(let i=0;i<particles.length;i++){
+      for(let j=i+1;j<particles.length;j++){
+        const dx=particles[i].x-particles[j].x;
+        const dy=particles[i].y-particles[j].y;
+        const dist=Math.sqrt(dx*dx+dy*dy);
+        if(dist<100){
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x,particles[i].y);
+          ctx.lineTo(particles[j].x,particles[j].y);
+          ctx.strokeStyle=`rgba(0,229,255,${(1-dist/100)*.08})`;
+          ctx.lineWidth=.5;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ═══════════════════════════════════
+   FILTER
+═══════════════════════════════════ */
+function filter(cat, btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.proj-card').forEach(card=>{
+    const cats = card.dataset.cat || '';
+    card.style.display = (cat==='all' || cats.includes(cat)) ? '' : 'none';
+  });
+}
+
+/* ═══════════════════════════════════
+   PROJECT DATA
+═══════════════════════════════════ */
+const PROJECTS = [
+  {
+    title:'Station Météo WiFi',
+    tags:'<span class="proj-tag tag-esp">ESP32</span><div class="diff easy">● DÉBUTANT</div>',
+    desc:'Créez une station météo connectée qui affiche la température et l\'humidité sur un écran OLED, et envoie les données vers un serveur web accessible depuis votre téléphone.',
+    parts:['ESP32 DevKit','Capteur DHT22','Écran OLED 0.96"','Câbles Dupont','Breadboard'],
+    steps:[
+      {t:'Câblage DHT22', d:'Connectez <strong>VCC → 3.3V</strong>, <strong>GND → GND</strong>, <strong>DATA → GPIO4</strong>. Ajoutez une résistance pull-up de 10kΩ entre DATA et VCC.'},
+      {t:'Câblage OLED I²C', d:'Connectez <strong>SDA → GPIO21</strong>, <strong>SCL → GPIO22</strong>, <strong>VCC → 3.3V</strong>, <strong>GND → GND</strong>.'},
+      {t:'Installation bibliothèques', d:'Dans Arduino IDE : installez <strong>DHT sensor library</strong> et <strong>Adafruit SSD1306</strong> via le gestionnaire de bibliothèques.'},
+      {t:'Upload du code', d:'Téléversez le code depuis notre dépôt GitHub. Modifiez vos identifiants WiFi dans les variables <strong>ssid</strong> et <strong>password</strong>.'},
+    ],
+    shop:'esp32.html'
+  },
+  {
+    title:'Horloge Numérique',
+    tags:'<span class="proj-tag tag-ard">ARDUINO</span><div class="diff easy">● DÉBUTANT</div>',
+    desc:'Construisez une horloge précise avec un afficheur 7 segments 4 digits. Le module RTC DS3231 maintient l\'heure même sans alimentation grâce à sa batterie de backup.',
+    parts:['Arduino Uno R3','Module RTC DS3231','Afficheur TM1637','Pile CR2032','Câbles Dupont'],
+    steps:[
+      {t:'Câblage RTC DS3231', d:'Connectez <strong>SDA → A4</strong>, <strong>SCL → A5</strong>. Le DS3231 utilise le bus I²C natif de l\'Arduino.'},
+      {t:'Câblage TM1637', d:'Connectez <strong>CLK → D2</strong>, <strong>DIO → D3</strong>, <strong>VCC → 5V</strong>, <strong>GND → GND</strong>.'},
+      {t:'Installer la bibliothèque', d:'Installez <strong>TM1637Display</strong> et <strong>DS3231</strong> dans le gestionnaire de bibliothèques Arduino IDE.'},
+      {t:'Régler l\'heure', d:'Lors du premier upload, le code règle automatiquement l\'heure sur celle de votre ordinateur au moment de la compilation.'},
+    ],
+    shop:'arduino.html'
+  },
+  {
+    title:'Domotique Smart Home',
+    tags:'<span class="proj-tag tag-esp">ESP32</span><div class="diff medium">● INTERMÉDIAIRE</div>',
+    desc:'Créez un système domotique complet avec interface web hébergée sur l\'ESP32. Contrôlez des relais pour piloter vos lumières et appareils depuis n\'importe quel écran.',
+    parts:['ESP32 DevKit','Module Relais 4x','Transistors NPN','Résistances 1kΩ','Alimentation 5V'],
+    steps:[
+      {t:'Câblage des relais', d:'Connectez les entrées des relais via transistors NPN sur <strong>GPIO16, 17, 18, 19</strong>. Ne jamais connecter les relais directement aux GPIO.'},
+      {t:'Serveur web embarqué', d:'L\'ESP32 héberge une page HTML avec des boutons toggle. La bibliothèque <strong>AsyncWebServer</strong> gère les requêtes HTTP.'},
+      {t:'Configuration MQTT', d:'Installez <strong>PubSubClient</strong> pour publier l\'état des relais. Compatible <strong>Home Assistant</strong> via MQTT Discovery.'},
+      {t:'Interface mobile', d:'Accédez à l\'interface depuis votre téléphone en entrant l\'IP locale de l\'ESP32 dans votre navigateur.'},
+    ],
+    shop:'esp32.html'
+  },
+  {
+    title:'Robot Suiveur de Ligne',
+    tags:'<span class="proj-tag tag-ard">ARDUINO</span><div class="diff medium">● INTERMÉDIAIRE</div>',
+    desc:'Construisez un robot autonome qui suit une ligne noire tracée au sol. L\'algorithme PID ajuste la vitesse de chaque moteur pour des virages précis et fluides.',
+    parts:['Arduino Uno R3','Driver L298N','2× Moteurs DC','Capteurs IR TCRT5000','Châssis robot','Piles 9V'],
+    steps:[
+      {t:'Assemblage du châssis', d:'Montez les deux moteurs DC sur le châssis. Connectez les sorties du L298N aux moteurs. Alimentez le L298N avec 9V et l\'Arduino avec 5V.'},
+      {t:'Câblage capteurs IR', d:'Connectez 2 capteurs TCRT5000 sous le robot. Les sorties analogiques vont en <strong>A0 et A1</strong>.'},
+      {t:'Algorithme PID', d:'Calibrez les valeurs Kp, Ki, Kd dans le code. Commencez avec <strong>Kp=30, Ki=0, Kd=10</strong> et ajustez selon votre robot.'},
+      {t:'Test et calibration', d:'Tracez une ligne noire de 3cm d\'épaisseur. Testez sur une courbe simple avant d\'ajouter des courbes serrées.'},
+    ],
+    shop:'arduino.html'
+  },
+  {
+    title:'Caméra de Surveillance',
+    tags:'<span class="proj-tag tag-esp">ESP32-CAM</span><div class="diff hard">● AVANCÉ</div>',
+    desc:'Transformez un ESP32-CAM en caméra de surveillance WiFi. Stream vidéo en direct accessible depuis votre réseau local ou depuis Internet via un tunnel ngrok.',
+    parts:['ESP32-CAM AI-Thinker','Programmateur FTDI','Jumper IO0','Alimentation 5V stable','Boîtier impression 3D'],
+    steps:[
+      {t:'Connexion FTDI', d:'Connectez <strong>U0R → TX du FTDI</strong>, <strong>U0T → RX du FTDI</strong>. Mettez <strong>IO0 → GND</strong> pour entrer en mode flash. Alimentez en <strong>5V</strong> (pas 3.3V !).'},
+      {t:'Installation ESP32-CAM', d:'Ajoutez le board "AI Thinker ESP32-CAM" dans Arduino IDE. Sélectionnez <strong>Huge APP (3MB)</strong> comme partition scheme.'},
+      {t:'CameraWebServer', d:'Ouvrez l\'exemple <strong>CameraWebServer</strong> fourni avec le SDK. Modifiez le SSID et password. Sélectionnez le modèle de caméra <strong>AI_THINKER</strong>.'},
+      {t:'Accès distant', d:'Pour l\'accès depuis Internet, installez <strong>ngrok</strong> sur un Raspberry Pi ou un PC et créez un tunnel HTTP vers l\'IP locale de la caméra.'},
+    ],
+    shop:'esp32.html'
+  },
+  {
+    title:'Arrosage Automatique',
+    tags:'<span class="proj-tag tag-ard">ARDUINO</span><div class="diff easy">● DÉBUTANT</div>',
+    desc:'Un système d\'arrosage intelligent qui surveille l\'humidité du sol et active une mini pompe quand la plante a besoin d\'eau. Idéal pour les vacances !',
+    parts:['Arduino Uno R3','Capteur humidité sol','Mini pompe 5V','Transistor TIP120','Diode 1N4007','Tuyau silicone'],
+    steps:[
+      {t:'Capteur d\'humidité', d:'Connectez le capteur en <strong>A0</strong>. La valeur 0 = sol mouillé, 1023 = sol sec. Calibrez votre seuil selon le type de plante (environ 600 pour la plupart).'},
+      {t:'Circuit de la pompe', d:'Connectez la pompe via un transistor TIP120 sur <strong>D7</strong>. Ajoutez une diode de roue libre en antiparallèle pour protéger le transistor.'},
+      {t:'Logique de contrôle', d:'Si humidité < seuil : active la pompe pendant 3 secondes. Ensuite attend 10 minutes avant de vérifier à nouveau pour éviter la sur-saturation.'},
+      {t:'Alimentation', d:'Utilisez une alimentation 5V 2A externe. La pompe consomme jusqu\'à 1A — trop pour l\'USB. Connectez au <strong>VIN</strong> de l\'Arduino.'},
+    ],
+    shop:'arduino.html'
+  },
+  {
+    title:'Dashboard IoT Cloud',
+    tags:'<span class="proj-tag tag-esp">ESP32</span><div class="diff medium">● INTERMÉDIAIRE</div>',
+    desc:'Collectez des données de capteurs et visualisez-les en temps réel sur un dashboard Grafana hébergé gratuitement. Parfait pour le monitoring de température, humidité ou consommation électrique.',
+    parts:['ESP32 DevKit','Capteur DHT22','Compte HiveMQ (gratuit)','Compte Grafana Cloud','Accès internet'],
+    steps:[
+      {t:'Broker MQTT HiveMQ', d:'Créez un compte gratuit sur <strong>hivemq.com</strong>. Notez votre broker URL, username et password. Le plan gratuit supporte 100 connexions.'},
+      {t:'Code ESP32 MQTT', d:'Installez <strong>PubSubClient</strong>. L\'ESP32 publie les données DHT22 toutes les 30 secondes sur le topic <strong>techbits/capteurs/dht22</strong>.'},
+      {t:'Configuration Grafana', d:'Créez un compte sur <strong>grafana.com</strong>. Ajoutez un datasource MQTT via le plugin Grafana MQTT. Collez vos credentials HiveMQ.'},
+      {t:'Créer les panneaux', d:'Ajoutez des panneaux <strong>Time series</strong> pour la température et un <strong>Gauge</strong> pour l\'humidité. Définissez des alertes par email si les valeurs dépassent les seuils.'},
+    ],
+    shop:'esp32.html'
+  },
+  {
+    title:'Piano MIDI USB',
+    tags:'<span class="proj-tag tag-ard">ARDUINO</span><div class="diff hard">● AVANCÉ</div>',
+    desc:'Créez un instrument MIDI USB complet avec 8 touches. L\'Arduino se comporte comme un périphérique MIDI USB natif reconnu par GarageBand, Ableton, FL Studio et tous les DAW.',
+    parts:['Arduino Uno R3 (via USB)','8× Boutons tactiles','8× Résistances 10kΩ','Câble USB','LEDs pour visualisation'],
+    steps:[
+      {t:'Modifier le firmware USB', d:'Pour envoyer du MIDI USB natif, il faut flasher le firmware <strong>HIDUINO</strong> sur l\'ATmega16U2. Suivez le guide sur le repo GitHub HIDUINO.'},
+      {t:'Câblage des touches', d:'Connectez 8 boutons sur <strong>D2 à D9</strong> avec résistances pull-down de 10kΩ vers GND. Chaque bouton déclenche une note MIDI.'},
+      {t:'Mapping MIDI', d:'Chaque bouton envoie un message <strong>Note On/Off</strong> avec la vélocité 127. Le mapping par défaut : Do-Ré-Mi-Fa-Sol-La-Si-Do (octave 4).'},
+      {t:'Test dans un DAW', d:'Connectez via USB, ouvrez GarageBand ou Ableton. Sélectionnez "Arduino" comme entrée MIDI. Jouez vos premières notes !'},
+    ],
+    shop:'arduino.html'
+  },
+  {
+    title:'Console de Jeu Rétro',
+    tags:'<span class="proj-tag tag-both">ESP32 + OLED</span><div class="diff hard">● AVANCÉ</div>',
+    desc:'Construisez une mini console de jeu portable avec un ESP32 et un écran OLED 128×64. Les jeux Snake, Pong et Tetris sont inclus. Alimentation par batterie Li-Po avec charge USB.',
+    parts:['ESP32 DevKit','Écran OLED 128×64 SSD1306','3× Boutons tactiles','Batterie Li-Po 500mAh','Module TP4056','Buzzer piézo'],
+    steps:[
+      {t:'Écran OLED SPI rapide', d:'Utilisez le mode SPI (pas I²C) pour le refresh rate. Connectez <strong>CS→D5, DC→D4, RST→D0, CLK→D18, MOSI→D23</strong>. SPI est 5× plus rapide pour les jeux.'},
+      {t:'Bibliothèque Adafruit GFX', d:'Installez <strong>Adafruit SSD1306</strong> et <strong>Adafruit GFX</strong>. Initialisez en mode SSD1306_SWITCHCAPVCC. Résolution effective : 128×64 pixels.'},
+      {t:'Gestion des boutons', d:'Câblez 3 boutons (Gauche, Droite, Action) avec résistances pull-up. Utilisez <strong>attachInterrupt</strong> pour une réactivité instantanée sans polling.'},
+      {t:'Gestion batterie', d:'Le module TP4056 charge la Li-Po via USB-C. Connectez la sortie BAT+ à VIN de l\'ESP32. La LED rouge/bleue indique charge/complet.'},
+    ],
+    shop:'esp32.html'
+  },
+];
+
+/* ═══════════════════════════════════
+   MODAL
+═══════════════════════════════════ */
+function openModal(idx){
+  const p = PROJECTS[idx];
+  document.getElementById('pmodalTitle').textContent = p.title;
+  document.getElementById('pmodalDesc').textContent  = p.desc;
+  document.getElementById('pmodalTags').innerHTML    = p.tags;
+  document.getElementById('pmodalShop').href         = p.shop;
+
+  // parts
+  document.getElementById('pmodalParts').innerHTML =
+    p.parts.map(part=>`<div class="part">${part}</div>`).join('');
+
+  // steps
+  document.getElementById('pmodalSteps').innerHTML =
+    p.steps.map((s,i)=>`
+      <div class="step">
+        <div class="step-num">${i+1}</div>
+        <div class="step-text"><strong>${s.t} — </strong>${s.d}</div>
+      </div>`).join('');
+
+  // visual — clone from corresponding card
+  const cards = document.querySelectorAll('.proj-card');
+  const visual = cards[idx].querySelector('.proj-visual');
+  const mvisual = document.getElementById('pmodalVisual');
+  const closeBtn = mvisual.querySelector('.pmodal-close');
+  mvisual.innerHTML = '';
+  mvisual.appendChild(closeBtn);
+  const clone = visual.cloneNode(true);
+  clone.style.height = '100%';
+  clone.style.width  = '100%';
+  mvisual.appendChild(clone);
+
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(){
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* ── THREE-DOT MENU ── */
+(function(){
+  // particle bg in menu
+  const c = document.getElementById('menuParticles');
+  if(!c) return;
+  const ctx = c.getContext('2d');
+  function resize(){ c.width = window.innerWidth; c.height = window.innerHeight; }
+  resize(); window.addEventListener('resize', resize);
+  const pts = [];
+  for(let i=0;i<45;i++) pts.push({x:Math.random()*1600,y:Math.random()*900,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.2+.3,a:Math.random()*.25});
+  function drawMenu(){
+    ctx.clearRect(0,0,c.width,c.height);
+    pts.forEach(p=>{
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0)p.x=c.width; if(p.x>c.width)p.x=0;
+      if(p.y<0)p.y=c.height; if(p.y>c.height)p.y=0;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(0,229,255,${p.a})`; ctx.fill();
+    });
+    for(let i=0;i<pts.length;i++){
+      for(let j=i+1;j<pts.length;j++){
+        const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y, d=Math.sqrt(dx*dx+dy*dy);
+        if(d<130){ ctx.beginPath(); ctx.moveTo(pts[i].x,pts[i].y); ctx.lineTo(pts[j].x,pts[j].y);
+          ctx.strokeStyle=`rgba(0,229,255,${(1-d/130)*.06})`; ctx.lineWidth=.4; ctx.stroke(); }
+      }
+    }
+    requestAnimationFrame(drawMenu);
+  }
+  drawMenu();
+})();
+
+function toggleMenu(){
+  const btn = document.getElementById('menuBtn');
+  const ov  = document.getElementById('menuOverlay');
+  btn.classList.toggle('open');
+  ov.classList.toggle('open');
+  document.body.style.overflow = ov.classList.contains('open') ? 'hidden' : '';
+}
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape' && document.getElementById('menuOverlay').classList.contains('open')) toggleMenu();
+});
+
+</script>
+</body>
+</html>

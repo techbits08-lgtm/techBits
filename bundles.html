@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Bundle Kits — TechBits.MA</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#070910;
+  --surface:#0d1120;
+  --card:#0f1423;
+  --card2:#111827;
+  --border:rgba(0,229,255,.1);
+  --border-h:rgba(0,229,255,.32);
+  --accent:#00e5ff;
+  --accent2:#ff6b35;
+  --purple:#a855f7;
+  --green:#25d366;
+  --neon:#39ff14;
+  --yellow:#fbbf24;
+  --text:#e8edf8;
+  --muted:#7986a8;
+  --glow:0 0 28px rgba(0,229,255,.3);
+  --glow2:0 0 28px rgba(255,107,53,.3);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;overflow-x:hidden;}
+body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.05) 3px,rgba(0,0,0,.05) 4px);pointer-events:none;z-index:9998;}
+
+
+
+.logo em{color:var(--accent2);font-style:normal;}
+
+
+
+
+
+
+
+/* ── HERO ── */
+.hero{position:relative;min-height:52vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:110px 24px 60px;text-align:center;overflow:hidden;}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,229,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.04) 1px,transparent 1px);background-size:44px 44px;animation:gridScroll 20s linear infinite;}
+@keyframes gridScroll{0%{transform:translateY(0);}100%{transform:translateY(44px);}}
+.hero-orb1{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(0,229,255,.07),transparent 70%);top:-120px;left:-100px;pointer-events:none;}
+.hero-orb2{position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(251,191,36,.07),transparent 70%);bottom:-80px;right:-80px;pointer-events:none;}
+.hero-inner{position:relative;z-index:2;max-width:760px;}
+.hero-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.35);color:var(--yellow);padding:5px 18px;border-radius:2px;font-family:'Orbitron';font-size:.62rem;letter-spacing:4px;margin-bottom:22px;animation:fadeUp .6s ease both;}
+.hero-pill .pulse{width:7px;height:7px;border-radius:50%;background:var(--yellow);animation:blink 1.6s infinite;}
+.hero h1{font-family:'Orbitron';font-weight:900;font-size:clamp(2rem,6vw,3.8rem);line-height:1.06;margin-bottom:16px;animation:fadeUp .6s .12s ease both;}
+.hero h1 .w1{color:var(--accent);}
+.hero h1 .w2{color:var(--yellow);}
+.hero-sub{color:var(--muted);font-size:1.05rem;line-height:1.72;max-width:580px;margin:0 auto 36px;animation:fadeUp .6s .24s ease both;}
+.hero-sub strong{color:var(--text);}
+
+/* savings strip */
+.savings-strip{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;animation:fadeUp .6s .36s ease both;}
+.saving-chip{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);padding:10px 18px;border-radius:6px;}
+.saving-chip .num{font-family:'Orbitron';font-weight:900;font-size:1.3rem;color:var(--neon);}
+.saving-chip .lbl{font-size:.8rem;color:var(--muted);line-height:1.3;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.25;}}
+
+/* ── SECTION WRAPPER ── */
+.section{max-width:1200px;margin:0 auto;padding:70px 24px;}
+.sec-eye{font-family:'Orbitron';font-size:.62rem;letter-spacing:5px;text-transform:uppercase;color:var(--yellow);margin-bottom:8px;}
+.sec-title{font-family:'Orbitron';font-weight:900;font-size:clamp(1.5rem,3.5vw,2.2rem);color:var(--text);margin-bottom:48px;}
+.sec-title span{color:var(--accent);}
+
+/* ── BUNDLES GRID ── */
+.bundles{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+@media(max-width:980px){.bundles{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:600px){.bundles{grid-template-columns:1fr;}}
+
+/* ── BUNDLE CARD ── */
+.bcard{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;position:relative;display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s,border-color .35s;cursor:pointer;}
+.bcard:hover{transform:translateY(-10px);border-color:var(--border-h);box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 40px rgba(0,229,255,.07);}
+.bcard::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--bcard-line,linear-gradient(90deg,var(--accent),var(--yellow)));transition:.3s;}
+
+/* popular badge */
+.popular-badge{position:absolute;top:16px;right:16px;background:linear-gradient(90deg,var(--yellow),var(--accent2));color:#000;font-family:'Orbitron';font-size:.58rem;font-weight:700;padding:4px 10px;border-radius:2px;letter-spacing:1px;z-index:3;}
+
+/* ── CARD VISUAL ── */
+.bcard-visual{height:170px;background:var(--card2);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border-bottom:1px solid var(--border);}
+.bcard-visual::before{content:'';position:absolute;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,var(--vis-glow,rgba(0,229,255,.12)),transparent 70%);animation:visPulse 3s ease-in-out infinite;}
+@keyframes visPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.15);}}
+
+.bcard-body{padding:22px;flex:1;display:flex;flex-direction:column;gap:0;}
+.bcard-label{font-family:'Orbitron';font-size:.58rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+.bcard-name{font-family:'Orbitron';font-weight:900;font-size:1.05rem;color:var(--text);margin-bottom:10px;line-height:1.2;}
+
+/* component pills */
+.comp-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;}
+.cpill{display:flex;align-items:center;gap:5px;background:rgba(0,229,255,.05);border:1px solid rgba(0,229,255,.12);color:var(--text);padding:4px 10px;border-radius:4px;font-size:.78rem;}
+.cpill .ci{font-size:.85rem;}
+
+/* price block */
+.bcard-price{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:16px;}
+.price-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.price-orig{font-size:.82rem;color:var(--muted);text-decoration:line-through;}
+.discount-badge{background:rgba(57,255,20,.12);border:1px solid rgba(57,255,20,.28);color:var(--neon);font-family:'Orbitron';font-size:.62rem;font-weight:700;padding:3px 9px;border-radius:2px;letter-spacing:1px;}
+.price-kit{display:flex;align-items:baseline;gap:6px;}
+.price-big{font-family:'Orbitron';font-weight:900;font-size:1.9rem;color:var(--yellow);}
+.price-curr{font-size:.85rem;color:var(--muted);}
+.savings-line{font-size:.8rem;color:var(--neon);display:flex;align-items:center;gap:5px;}
+
+/* progress bar */
+.stock-bar{margin-top:8px;}
+.stock-label{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);margin-bottom:4px;}
+.bar-track{height:4px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--neon));transition:width 1s ease;}
+
+/* buy btn */
+.buy-btn{width:100%;padding:14px;border:none;border-radius:10px;background:linear-gradient(90deg,#1fbe5a,#25d366);color:#fff;font-family:'Orbitron';font-size:.75rem;font-weight:700;letter-spacing:2px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:.3s;box-shadow:0 4px 20px rgba(37,211,102,.25);margin-top:auto;}
+.buy-btn:hover{box-shadow:0 6px 32px rgba(37,211,102,.45);transform:translateY(-2px);}
+
+/* ── COMPARISON TABLE ── */
+.compare-section{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.compare-inner{max-width:1100px;margin:0 auto;padding:70px 24px;}
+.compare-table{width:100%;border-collapse:collapse;margin-top:0;}
+.compare-table th{padding:12px 18px;font-family:'Orbitron';font-size:.65rem;letter-spacing:2px;color:var(--muted);border-bottom:1px solid var(--border);text-align:left;background:rgba(0,0,0,.2);}
+.compare-table th:last-child,.compare-table td:last-child{text-align:right;}
+.compare-table td{padding:13px 18px;font-size:.9rem;border-bottom:1px solid rgba(255,255,255,.04);vertical-align:middle;}
+.compare-table tr:last-child td{border:none;}
+.compare-table tr:hover td{background:rgba(0,229,255,.025);}
+.comp-name-cell{display:flex;align-items:center;gap:10px;}
+.comp-icon-sm{font-size:1.1rem;}
+.price-sep{color:var(--muted);font-size:.8rem;text-decoration:line-through;}
+.price-kit-sm{color:var(--yellow);font-family:'Orbitron';font-weight:700;}
+.save-cell{color:var(--neon);font-family:'Orbitron';font-size:.8rem;font-weight:700;}
+.kit-row{background:rgba(251,191,36,.04);}
+.kit-row td{border-top:1px solid rgba(251,191,36,.2)!important;border-bottom:1px solid rgba(251,191,36,.2)!important;}
+.kit-tag{display:inline-block;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.3);color:var(--yellow);font-family:'Orbitron';font-size:.6rem;padding:2px 8px;border-radius:2px;margin-left:8px;vertical-align:middle;}
+
+/* ── HOW IT WORKS ── */
+.how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+@media(max-width:760px){.how-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:420px){.how-grid{grid-template-columns:1fr;}}
+.how-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px 18px;text-align:center;transition:.3s;position:relative;overflow:hidden;}
+.how-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--yellow));transform:scaleX(0);transition:.3s;transform-origin:left;}
+.how-card:hover::before{transform:scaleX(1);}
+.how-card:hover{border-color:var(--border-h);transform:translateY(-4px);}
+.how-num{font-family:'Orbitron';font-size:2rem;font-weight:900;color:rgba(0,229,255,.12);position:absolute;top:12px;right:14px;}
+.how-icon{font-size:2rem;margin-bottom:12px;}
+.how-title{font-family:'Orbitron';font-size:.8rem;color:var(--text);margin-bottom:6px;letter-spacing:1px;}
+.how-desc{font-size:.85rem;color:var(--muted);line-height:1.55;}
+
+/* ── TESTIMONIALS ── */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+@media(max-width:760px){.testi-grid{grid-template-columns:1fr;}}
+.testi{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px;transition:.3s;}
+.testi:hover{border-color:var(--border-h);}
+.testi-stars{color:var(--yellow);font-size:1rem;margin-bottom:10px;letter-spacing:2px;}
+.testi-text{font-size:.92rem;color:var(--muted);line-height:1.65;margin-bottom:14px;font-style:italic;}
+.testi-author{display:flex;align-items:center;gap:10px;}
+.testi-avatar{width:36px;height:36px;border-radius:50%;background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.2);display:flex;align-items:center;justify-content:center;font-size:1rem;}
+.testi-name{font-family:'Orbitron';font-size:.72rem;color:var(--text);}
+.testi-city{font-size:.75rem;color:var(--muted);}
+
+/* ── CTA STRIP ── */
+.cta-strip{background:linear-gradient(135deg,#0a0f1e,#0d1628,#0a0f1e);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:70px 24px;text-align:center;position:relative;overflow:hidden;}
+.cta-strip::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(251,191,36,.06),transparent 65%);pointer-events:none;}
+.cta-inner{position:relative;z-index:2;max-width:620px;margin:0 auto;}
+.cta-strip h2{font-family:'Orbitron';font-weight:900;font-size:clamp(1.5rem,4vw,2.3rem);margin-bottom:14px;}
+.cta-strip h2 span{color:var(--yellow);}
+.cta-strip p{color:var(--muted);font-size:1rem;line-height:1.7;margin-bottom:32px;}
+.cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+.btn-wa{padding:14px 32px;background:linear-gradient(90deg,#1fbe5a,#25d366);border:none;border-radius:8px;color:#fff;font-family:'Orbitron';font-size:.75rem;font-weight:700;letter-spacing:2px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:.3s;box-shadow:0 4px 24px rgba(37,211,102,.28);}
+.btn-wa:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(37,211,102,.45);}
+.btn-browse{padding:14px 28px;background:transparent;border:1px solid rgba(0,229,255,.35);border-radius:8px;color:var(--accent);font-family:'Orbitron';font-size:.75rem;font-weight:700;letter-spacing:2px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:.3s;}
+.btn-browse:hover{background:rgba(0,229,255,.07);transform:translateY(-3px);}
+
+/* ── MODAL ── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;z-index:9990;padding:20px;}
+.overlay.open{display:flex;}
+.bmodal{background:var(--card2);border:1px solid var(--border-h);border-radius:18px;width:min(620px,100%);max-height:88vh;overflow-y:auto;animation:mIn .3s ease both;}
+@keyframes mIn{from{opacity:0;transform:scale(.93) translateY(14px);}to{opacity:1;transform:scale(1) translateY(0);}}
+.bmodal-head{padding:24px 24px 0;display:flex;justify-content:space-between;align-items:flex-start;}
+.bmodal-close{background:none;border:none;color:var(--muted);font-size:1.4rem;cursor:pointer;transition:.2s;line-height:1;}
+.bmodal-close:hover{color:var(--text);}
+.bmodal-title{font-family:'Orbitron';font-weight:900;font-size:1.2rem;color:var(--text);}
+.bmodal-body{padding:20px 24px 28px;}
+.bmodal-section{margin-bottom:22px;}
+.bmodal-section h4{font-family:'Orbitron';font-size:.68rem;letter-spacing:3px;color:var(--accent);margin-bottom:12px;}
+.bmodal-items{display:flex;flex-direction:column;gap:8px;}
+.bmodal-item{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px 16px;}
+.bitem-left{display:flex;align-items:center;gap:10px;}
+.bitem-icon{font-size:1.2rem;}
+.bitem-name{font-size:.9rem;color:var(--text);}
+.bitem-qty{font-size:.75rem;color:var(--muted);background:rgba(255,255,255,.05);padding:2px 8px;border-radius:3px;margin-left:4px;}
+.bitem-price{font-family:'Orbitron';font-size:.85rem;color:var(--muted);}
+.bmodal-total{background:rgba(251,191,36,.06);border:1px solid rgba(251,191,36,.2);border-radius:10px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+.btotal-label{font-family:'Orbitron';font-size:.75rem;color:var(--muted);}
+.btotal-val{font-family:'Orbitron';font-weight:900;font-size:1.6rem;color:var(--yellow);}
+.btotal-save{font-size:.78rem;color:var(--neon);}
+.bmodal-btns{display:flex;gap:10px;}
+.bmbtn{flex:1;padding:14px;border-radius:10px;cursor:pointer;font-family:'Orbitron';font-size:.72rem;font-weight:700;letter-spacing:2px;transition:.25s;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border:none;}
+.bmbtn.primary{background:linear-gradient(90deg,#1fbe5a,#25d366);color:#fff;box-shadow:0 4px 20px rgba(37,211,102,.25);}
+.bmbtn.primary:hover{box-shadow:0 6px 28px rgba(37,211,102,.45);transform:translateY(-1px);}
+.bmbtn.secondary{background:transparent;border:1px solid var(--border-h);color:var(--accent);}
+.bmbtn.secondary:hover{background:rgba(0,229,255,.06);}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);background:linear-gradient(90deg,#0d1a12,#0f2116);border:1px solid rgba(37,211,102,.4);color:var(--neon);font-family:'Orbitron';font-size:.7rem;letter-spacing:2px;padding:12px 22px;border-radius:10px;z-index:99999;pointer-events:none;transition:transform .4s cubic-bezier(.34,1.56,.64,1);}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+/* ── FOOTER ── */
+footer{background:var(--surface);border-top:1px solid var(--border);text-align:center;padding:28px 24px;}
+footer p{color:var(--muted);font-size:.82rem;}
+footer strong{color:var(--accent);font-family:'Orbitron';}
+.footer-links{display:flex;gap:20px;justify-content:center;margin-bottom:10px;list-style:none;}
+.footer-links a{color:var(--muted);text-decoration:none;font-size:.78rem;transition:.2s;}
+.footer-links a:hover{color:var(--accent);}
+
+@media(max-width:680px){}
+
+/* ── MENU ── */
+.menu-btn{position:fixed;top:20px;right:24px;width:44px;height:44px;border-radius:10px;background:rgba(11,15,30,.85);border:1px solid rgba(0,229,255,.15);backdrop-filter:blur(16px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;z-index:9100;transition:.25s;}
+.menu-btn:hover{border-color:rgba(0,229,255,.4);box-shadow:var(--glow);}
+.menu-btn span{display:block;width:5px;height:5px;border-radius:50%;background:var(--accent);transition:.3s;}
+.menu-btn.open span{background:var(--accent2);}
+.nav-logo{position:fixed;top:18px;left:24px;font-family:'Orbitron';font-weight:900;font-size:1rem;color:var(--accent);letter-spacing:2px;text-shadow:var(--glow);text-decoration:none;z-index:9100;}
+.nav-logo em{color:var(--accent2);font-style:normal;}
+.menu-overlay{position:fixed;inset:0;background:rgba(5,7,15,.95);backdrop-filter:blur(22px);z-index:9090;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s ease;}
+.menu-overlay.open{opacity:1;pointer-events:all;}
+.menu-items{list-style:none;text-align:center;}
+.menu-items a{display:block;padding:14px 60px;font-family:'Orbitron';font-size:clamp(.9rem,2.8vw,1.7rem);font-weight:700;letter-spacing:4px;color:rgba(121,134,168,.7);text-decoration:none;transition:.3s;position:relative;}
+.menu-items a::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:0;height:2px;background:var(--accent);transition:.3s;}
+.menu-items a:hover{color:var(--accent);padding-left:80px;}
+.menu-items a:hover::before{width:28px;}
+.menu-items a.menu-active{color:var(--accent);}
+.menu-num{font-size:.55rem;color:rgba(121,134,168,.5);letter-spacing:3px;margin-right:10px;font-family:'Share Tech Mono',monospace;}
+.menu-social-row{position:absolute;bottom:32px;display:flex;gap:20px;font-family:monospace;font-size:.72rem;color:rgba(121,134,168,.6);}
+.menu-social-row a{color:rgba(121,134,168,.6);text-decoration:none;transition:.2s;}
+.menu-social-row a:hover{color:var(--accent);}
+#menuParts{position:absolute;inset:0;pointer-events:none;}
+
+</style>
+</head>
+<body>
+<!-- LOGO -->
+<a class="nav-logo" href="index.html">TECH<em>BITS</em>.MA</a>
+
+<!-- MENU BTN -->
+<div class="menu-btn" id="menuBtn" onclick="toggleMenu()">
+  <span></span><span></span><span></span>
+</div>
+
+<!-- MENU OVERLAY -->
+<div class="menu-overlay" id="menuOverlay">
+  <canvas id="menuParts"></canvas>
+  <ul class="menu-items">
+    <li><a href="index.html"><span class="menu-num">01 /</span>ACCUEIL ←</a></li>
+    <li><a href="esp32.html"><span class="menu-num">02 /</span>ESP32</a></li>
+    <li><a href="arduino.html"><span class="menu-num">03 /</span>ARDUINO</a></li>
+    <li><a href="projets.html"><span class="menu-num">04 /</span>PROJETS</a></li>
+    <li><a href="bundles.html"><span class="menu-num">05 /</span>KITS ←</a></li>
+    <li><a href="lab.html"><span class="menu-num">06 /</span>FUTURE LAB</a></li>
+    <li><a href="about.html" class="menu-active"><span class="menu-num">07 /</span>À PROPOS</a></li>
+  </ul>
+  <div class="menu-social-row">
+    <a href="https://wa.me/212676146153" target="_blank">WHATSAPP</a>
+    <span style="opacity:.3">·</span>
+    <a href="mailto:techbits08@gmail.com">EMAIL</a>
+    <span style="opacity:.3">·</span>
+    <span>🇲🇦 MAROC</span>
+  </div>
+</div>
+
+
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-orb1"></div>
+  <div class="hero-orb2"></div>
+  <div class="hero-inner">
+    <div class="hero-pill"><div class="pulse"></div>MEILLEURE VALEUR — ÉCONOMISEZ JUSQU'À 20%</div>
+    <h1>
+      <span class="w1">Bundle</span><br>
+      <span class="w2">Kits</span> Prêts<br>à l'Emploi
+    </h1>
+    <p class="hero-sub">
+      <strong>Nouveau sur l'électronique ?</strong> Ne perdez pas de temps à chercher chaque composant séparément. Nos kits regroupent tout ce qu'il vous faut pour démarrer <strong>immédiatement</strong> — avec un prix réduit et la garantie que tout est compatible.
+    </p>
+    <div class="savings-strip">
+      <div class="saving-chip"><div class="num">3</div><div class="lbl">Kits<br>disponibles</div></div>
+      <div class="saving-chip"><div class="num">-20%</div><div class="lbl">Économie<br>moyenne</div></div>
+      <div class="saving-chip"><div class="num">100%</div><div class="lbl">Compatible<br>garanti</div></div>
+      <div class="saving-chip"><div class="num">48h</div><div class="lbl">Livraison<br>Maroc</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- BUNDLES GRID -->
+<div class="section">
+  <p class="sec-eye">NOS KITS</p>
+  <h2 class="sec-title">Choisissez votre <span>Kit</span></h2>
+
+  <div class="bundles">
+
+    <!-- KIT 1: Arduino Starter -->
+    <div class="bcard" style="--bcard-line:linear-gradient(90deg,#ff6b35,#fbbf24)" onclick="openModal(0)">
+      <div class="bcard-visual" style="--vis-glow:rgba(255,107,53,.14)">
+        <svg width="130" height="130" viewBox="0 0 130 130">
+          <!-- Arduino board mini -->
+          <rect x="30" y="28" width="70" height="50" rx="4" fill="#162050" stroke="#ff6b35" stroke-width="1.2"/>
+          <rect x="48" y="40" width="34" height="26" rx="2" fill="#0a0c14" stroke="#7986cb" stroke-width=".8"/>
+          <text x="65" y="53" text-anchor="middle" fill="#7986cb" font-size="5.5" font-family="monospace" font-weight="bold">ATmega</text>
+          <text x="65" y="61" text-anchor="middle" fill="#7986cb" font-size="5" font-family="monospace">328P</text>
+          <!-- pins top -->
+          <rect x="38" y="25" width="54" height="5" rx="1" fill="#111" stroke="#222" stroke-width=".4"/>
+          <circle cx="43" cy="27.5" r="1.5" fill="#c8a055"/><circle cx="49" cy="27.5" r="1.5" fill="#c8a055"/>
+          <circle cx="55" cy="27.5" r="1.5" fill="#c8a055"/><circle cx="61" cy="27.5" r="1.5" fill="#c8a055"/>
+          <circle cx="67" cy="27.5" r="1.5" fill="#c8a055"/><circle cx="73" cy="27.5" r="1.5" fill="#c8a055"/>
+          <circle cx="79" cy="27.5" r="1.5" fill="#c8a055"/><circle cx="85" cy="27.5" r="1.5" fill="#c8a055"/>
+          <!-- USB -->
+          <rect x="22" y="42" width="10" height="14" rx="1.5" fill="#1a1a1a" stroke="#333" stroke-width=".6"/>
+          <!-- LEDs -->
+          <circle cx="40" cy="36" r="3.5" fill="#39ff14" opacity=".85"><animate attributeName="opacity" values=".85;.2;.85" dur="2s" repeatCount="indefinite"/></circle>
+          <circle cx="50" cy="36" r="3.5" fill="#ff6b35" opacity=".7"/>
+          <!-- breadboard -->
+          <rect x="20" y="84" width="90" height="26" rx="3" fill="#1a2010" stroke="#2a4020" stroke-width="1"/>
+          <line x1="65" y1="84" x2="65" y2="110" stroke="#2a3015" stroke-width="1"/>
+          <!-- LED on breadboard -->
+          <circle cx="45" cy="97" r="4" fill="#ff6b35" opacity=".8"><animate attributeName="opacity" values=".8;1;.8" dur="1.2s" repeatCount="indefinite"/></circle>
+          <!-- resistor -->
+          <rect x="72" y="93" width="16" height="6" rx="2" fill="#c8a055" stroke="#a08030" stroke-width=".6"/>
+          <!-- wires -->
+          <line x1="45" y1="88" x2="45" y2="74" stroke="#ff6b35" stroke-width="1.2" stroke-dasharray="2,1.5"/>
+          <line x1="80" y1="88" x2="80" y2="74" stroke="#00e5ff" stroke-width="1.2" stroke-dasharray="2,1.5"/>
+        </svg>
+      </div>
+      <div class="bcard-body">
+        <div class="bcard-label">Kit #01 — DÉBUTANT</div>
+        <div class="bcard-name">Arduino Starter Kit</div>
+        <div class="comp-pills">
+          <div class="cpill"><span class="ci">⚙️</span>Arduino Uno R3</div>
+          <div class="cpill"><span class="ci">🔌</span>Breadboard 830pts</div>
+          <div class="cpill"><span class="ci">🌈</span>40× Câbles Dupont</div>
+          <div class="cpill"><span class="ci">💡</span>20× LEDs mixtes</div>
+          <div class="cpill"><span class="ci">🔧</span>Résistances kit</div>
+          <div class="cpill"><span class="ci">🔘</span>5× Boutons</div>
+        </div>
+        <div class="bcard-price">
+          <div class="price-row">
+            <span class="price-orig">Prix séparé : 165 MAD</span>
+            <span class="discount-badge">-18%</span>
+          </div>
+          <div class="price-kit">
+            <span class="price-big">135</span>
+            <span class="price-curr">MAD</span>
+          </div>
+          <div class="savings-line">✦ Vous économisez 30 MAD</div>
+          <div class="stock-bar">
+            <div class="stock-label"><span>Stock</span><span>8 restants</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:40%"></div></div>
+          </div>
+        </div>
+        <button class="buy-btn" onclick="event.stopPropagation();openModal(0)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Commander ce Kit
+        </button>
+      </div>
+    </div>
+
+    <!-- KIT 2: IoT ESP32 — POPULAR -->
+    <div class="bcard" style="--bcard-line:linear-gradient(90deg,#00e5ff,#a855f7)" onclick="openModal(1)">
+      <div class="popular-badge">⭐ POPULAIRE</div>
+      <div class="bcard-visual" style="--vis-glow:rgba(0,229,255,.16)">
+        <svg width="130" height="130" viewBox="0 0 130 130">
+          <!-- ESP32 board -->
+          <rect x="28" y="22" width="74" height="46" rx="4" fill="#0f2a1a" stroke="#00e5ff" stroke-width="1.2"/>
+          <rect x="44" y="34" width="42" height="30" rx="2" fill="#0a0c14" stroke="#00e5ff" stroke-width=".8"/>
+          <text x="65" y="50" text-anchor="middle" fill="#00e5ff" font-size="6" font-family="monospace" font-weight="bold">ESP32</text>
+          <text x="65" y="58" text-anchor="middle" fill="#2a4a3a" font-size="4.5" font-family="monospace">WROOM-32</text>
+          <!-- antenna -->
+          <rect x="86" y="26" width="18" height="6" rx="1" fill="#0d1625" stroke="#00e5ff" stroke-width=".6"/>
+          <!-- wifi arcs -->
+          <path d="M96 42 Q103 38 96 34" stroke="#00e5ff" stroke-width="1.5" fill="none" opacity=".9"/>
+          <path d="M96 42 Q108 36 96 30" stroke="#00e5ff" stroke-width=".9" fill="none" opacity=".45"/>
+          <!-- pins -->
+          <rect x="18" y="30" width="11" height="3" rx="1" fill="#c8a055"/>
+          <rect x="18" y="38" width="11" height="3" rx="1" fill="#c8a055"/>
+          <rect x="18" y="46" width="11" height="3" rx="1" fill="#c8a055"/>
+          <rect x="101" y="30" width="11" height="3" rx="1" fill="#c8a055"/>
+          <rect x="101" y="38" width="11" height="3" rx="1" fill="#c8a055"/>
+          <rect x="101" y="46" width="11" height="3" rx="1" fill="#c8a055"/>
+          <!-- LEDs -->
+          <circle cx="36" cy="30" r="3.5" fill="#39ff14" opacity=".85"><animate attributeName="opacity" values=".85;.2;.85" dur="1.8s" repeatCount="indefinite"/></circle>
+          <!-- OLED screen -->
+          <rect x="22" y="78" width="40" height="28" rx="3" fill="#050810" stroke="#00e5ff" stroke-width="1"/>
+          <rect x="25" y="82" width="34" height="20" rx="1.5" fill="#030508"/>
+          <text x="42" y="92" text-anchor="middle" fill="#00e5ff" font-size="5" font-family="monospace">25°C</text>
+          <text x="42" y="99" text-anchor="middle" fill="#2a5a4a" font-size="4" font-family="monospace">68% RH</text>
+          <!-- DHT sensor -->
+          <rect x="74" y="78" width="18" height="28" rx="3" fill="#1a1a2e" stroke="#a855f7" stroke-width="1"/>
+          <text x="83" y="94" text-anchor="middle" fill="#a855f7" font-size="4.5" font-family="monospace">DHT</text>
+          <text x="83" y="101" text-anchor="middle" fill="#a855f7" font-size="4" font-family="monospace">22</text>
+          <!-- relay -->
+          <rect x="98" y="78" width="18" height="28" rx="2" fill="#1a1000" stroke="#fbbf24" stroke-width="1"/>
+          <text x="107" y="95" text-anchor="middle" fill="#fbbf24" font-size="4" font-family="monospace">RLY</text>
+        </svg>
+      </div>
+      <div class="bcard-body">
+        <div class="bcard-label">Kit #02 — INTERMÉDIAIRE</div>
+        <div class="bcard-name">IoT ESP32 Kit</div>
+        <div class="comp-pills">
+          <div class="cpill"><span class="ci">🔌</span>ESP32 DevKit</div>
+          <div class="cpill"><span class="ci">🌡️</span>Capteur DHT22</div>
+          <div class="cpill"><span class="ci">🖥️</span>Écran OLED 0.96"</div>
+          <div class="cpill"><span class="ci">⚡</span>Relais 5V</div>
+          <div class="cpill"><span class="ci">🔌</span>Breadboard + Câbles</div>
+          <div class="cpill"><span class="ci">🔋</span>Alimentation 5V</div>
+        </div>
+        <div class="bcard-price">
+          <div class="price-row">
+            <span class="price-orig">Prix séparé : 225 MAD</span>
+            <span class="discount-badge">-20%</span>
+          </div>
+          <div class="price-kit">
+            <span class="price-big">180</span>
+            <span class="price-curr">MAD</span>
+          </div>
+          <div class="savings-line">✦ Vous économisez 45 MAD</div>
+          <div class="stock-bar">
+            <div class="stock-label"><span>Stock</span><span>5 restants</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:25%"></div></div>
+          </div>
+        </div>
+        <button class="buy-btn" onclick="event.stopPropagation();openModal(1)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Commander ce Kit
+        </button>
+      </div>
+    </div>
+
+    <!-- KIT 3: Smart Home -->
+    <div class="bcard" style="--bcard-line:linear-gradient(90deg,#a855f7,#00e5ff,#39ff14)" onclick="openModal(2)">
+      <div class="bcard-visual" style="--vis-glow:rgba(168,85,247,.14)">
+        <svg width="130" height="130" viewBox="0 0 130 130">
+          <!-- house -->
+          <polygon points="65,18 28,46 33,46 33,88 97,88 97,46 102,46" fill="none" stroke="#a855f7" stroke-width="1.5" stroke-linejoin="round"/>
+          <!-- door -->
+          <rect x="57" y="70" width="16" height="18" rx="2" fill="#0d0818" stroke="#a855f7" stroke-width=".8"/>
+          <!-- windows -->
+          <rect x="36" y="58" width="16" height="14" rx="1.5" fill="#0d0818" stroke="#a855f7" stroke-width=".8"/>
+          <rect x="78" y="58" width="16" height="14" rx="1.5" fill="#0d0818" stroke="#a855f7" stroke-width=".8"/>
+          <!-- window glow animated -->
+          <rect x="37" y="59" width="6" height="6" fill="#a855f7" opacity=".5"><animate attributeName="opacity" values=".5;.9;.5" dur="2.5s" repeatCount="indefinite"/></rect>
+          <rect x="79" y="59" width="6" height="6" fill="#00e5ff" opacity=".4"><animate attributeName="opacity" values=".4;.8;.4" dur="3s" begin="1s" repeatCount="indefinite"/></rect>
+          <!-- ESP32 mini inside -->
+          <rect x="52" y="45" width="26" height="18" rx="2" fill="#0f1a0f" stroke="#00e5ff" stroke-width=".7"/>
+          <text x="65" y="57" text-anchor="middle" fill="#00e5ff" font-size="4.5" font-family="monospace">ESP32</text>
+          <!-- wifi -->
+          <path d="M82 34 Q88 30 82 26" stroke="#39ff14" stroke-width="1.5" fill="none"/>
+          <path d="M82 34 Q93 28 82 22" stroke="#39ff14" stroke-width="1" fill="none" opacity=".45"/>
+          <!-- components around -->
+          <rect x="16" y="95" width="22" height="14" rx="2" fill="#1a1000" stroke="#fbbf24" stroke-width=".8"/>
+          <text x="27" y="104" text-anchor="middle" fill="#fbbf24" font-size="4" font-family="monospace">RELAY×4</text>
+          <rect x="46" y="95" width="22" height="14" rx="2" fill="#1a0010" stroke="#ff6b35" stroke-width=".8"/>
+          <text x="57" y="104" text-anchor="middle" fill="#ff6b35" font-size="4" font-family="monospace">DHT22</text>
+          <rect x="76" y="95" width="22" height="14" rx="2" fill="#0d0828" stroke="#a855f7" stroke-width=".8"/>
+          <text x="87" y="104" text-anchor="middle" fill="#a855f7" font-size="4" font-family="monospace">PIR</text>
+        </svg>
+      </div>
+      <div class="bcard-body">
+        <div class="bcard-label">Kit #03 — AVANCÉ</div>
+        <div class="bcard-name">Smart Home Kit</div>
+        <div class="comp-pills">
+          <div class="cpill"><span class="ci">🔌</span>ESP32 DevKit</div>
+          <div class="cpill"><span class="ci">⚡</span>Module 4 Relais</div>
+          <div class="cpill"><span class="ci">🌡️</span>DHT22</div>
+          <div class="cpill"><span class="ci">👁️</span>Capteur PIR</div>
+          <div class="cpill"><span class="ci">🖥️</span>Écran OLED</div>
+          <div class="cpill"><span class="ci">🔋</span>Alimentation 5V 2A</div>
+          <div class="cpill"><span class="ci">🔌</span>Breadboard + Câbles</div>
+        </div>
+        <div class="bcard-price">
+          <div class="price-row">
+            <span class="price-orig">Prix séparé : 310 MAD</span>
+            <span class="discount-badge">-19%</span>
+          </div>
+          <div class="price-kit">
+            <span class="price-big">250</span>
+            <span class="price-curr">MAD</span>
+          </div>
+          <div class="savings-line">✦ Vous économisez 60 MAD</div>
+          <div class="stock-bar">
+            <div class="stock-label"><span>Stock</span><span>12 restants</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:60%"></div></div>
+          </div>
+        </div>
+        <button class="buy-btn" onclick="event.stopPropagation();openModal(2)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Commander ce Kit
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- COMPARISON TABLE -->
+<div class="compare-section">
+  <div class="compare-inner">
+    <p class="sec-eye">TRANSPARENCE TOTALE</p>
+    <h2 class="sec-title" style="margin-bottom:28px;">Achat séparé <span>vs Kit</span></h2>
+
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>COMPOSANT</th>
+          <th>PRIX UNITAIRE</th>
+          <th>KIT INCLUS</th>
+          <th style="text-align:right">VOUS ÉCONOMISEZ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="comp-name-cell"><span class="comp-icon-sm">⚙️</span>Arduino Uno R3</div></td>
+          <td><span class="price-sep">85 MAD</span></td>
+          <td><span class="kit-tag">Starter</span></td>
+          <td class="save-cell" style="text-align:right">—</td>
+        </tr>
+        <tr>
+          <td><div class="comp-name-cell"><span class="comp-icon-sm">🔌</span>Breadboard 830 pts</div></td>
+          <td><span class="price-sep">30 MAD</span></td>
+          <td><span class="kit-tag">Starter</span><span class="kit-tag" style="border-color:rgba(0,229,255,.3);color:var(--accent);background:rgba(0,229,255,.08)">IoT</span></td>
+          <td class="save-cell" style="text-align:right">—</td>
+        </tr>
+        <tr>
+          <td><div class="comp-name-cell"><span class="comp-icon-sm">🌈</span>Câbles Dupont 40×</div></td>
+          <td><span class="price-sep">20 MAD</span></td>
+          <td><span class="kit-tag">Starter</span></td>
+          <td class="save-cell" style="text-align:right">—</td>
+        </tr>
+        <tr class="kit-row">
+          <td colspan="2"><strong style="color:var(--yellow);font-family:'Orbitron';font-size:.82rem;">✦ Arduino Starter Kit (total)</strong></td>
+          <td><span class="price-kit-sm">135 MAD</span> <span style="color:var(--muted);font-size:.78rem;text-decoration:line-through;margin-left:6px;">165 MAD</span></td>
+          <td class="save-cell" style="text-align:right">30 MAD 🎉</td>
+        </tr>
+        <tr><td colspan="4" style="padding:6px;"></td></tr>
+        <tr>
+          <td><div class="comp-name-cell"><span class="comp-icon-sm">🔌</span>ESP32 DevKit</div></td>
+          <td><span class="price-sep">75 MAD</span></td>
+          <td><span class="kit-tag" style="border-color:rgba(0,229,255,.3);color:var(--accent);background:rgba(0,229,255,.08)">IoT</span><span class="kit-tag" style="border-color:rgba(168,85,247,.3);color:var(--purple);background:rgba(168,85,247,.08)">Smart</span></td>
+          <td class="save-cell" style="text-align:right">—</td>
+        </tr>
+        <tr>
+          <td><div class="comp-name-cell"><span class="comp-icon-sm">🌡️</span>Capteur DHT22</div></td>
+          <td><span class="price-sep">25 MAD</span></td>
+          <td><span class="kit-tag" style="border-color:rgba(0,229,255,.3);color:var(--accent);background:rgba(0,229,255,.08)">IoT</span><span class="kit-tag" style="border-color:rgba(168,85,247,.3);color:var(--purple);background:rgba(168,85,247,.08)">Smart</span></td>
+          <td class="save-cell" style="text-align:right">—</td>
+        </tr>
+        <tr>
+          <td><div class="comp-name-cell"><span class="comp-icon-sm">🖥️</span>Écran OLED 0.96"</div></td>
+          <td><span class="price-sep">35 MAD</span></td>
+          <td><span class="kit-tag" style="border-color:rgba(0,229,255,.3);color:var(--accent);background:rgba(0,229,255,.08)">IoT</span><span class="kit-tag" style="border-color:rgba(168,85,247,.3);color:var(--purple);background:rgba(168,85,247,.08)">Smart</span></td>
+          <td class="save-cell" style="text-align:right">—</td>
+        </tr>
+        <tr class="kit-row">
+          <td colspan="2"><strong style="color:var(--accent);font-family:'Orbitron';font-size:.82rem;">✦ IoT ESP32 Kit (total)</strong></td>
+          <td><span class="price-kit-sm">180 MAD</span> <span style="color:var(--muted);font-size:.78rem;text-decoration:line-through;margin-left:6px;">225 MAD</span></td>
+          <td class="save-cell" style="text-align:right">45 MAD 🎉</td>
+        </tr>
+        <tr><td colspan="4" style="padding:6px;"></td></tr>
+        <tr>
+          <td><div class="comp-name-cell"><span class="comp-icon-sm">⚡</span>Module 4 Relais 5V</div></td>
+          <td><span class="price-sep">45 MAD</span></td>
+          <td><span class="kit-tag" style="border-color:rgba(168,85,247,.3);color:var(--purple);background:rgba(168,85,247,.08)">Smart</span></td>
+          <td class="save-cell" style="text-align:right">—</td>
+        </tr>
+        <tr>
+          <td><div class="comp-name-cell"><span class="comp-icon-sm">👁️</span>Capteur PIR HC-SR501</div></td>
+          <td><span class="price-sep">20 MAD</span></td>
+          <td><span class="kit-tag" style="border-color:rgba(168,85,247,.3);color:var(--purple);background:rgba(168,85,247,.08)">Smart</span></td>
+          <td class="save-cell" style="text-align:right">—</td>
+        </tr>
+        <tr class="kit-row">
+          <td colspan="2"><strong style="color:var(--purple);font-family:'Orbitron';font-size:.82rem;">✦ Smart Home Kit (total)</strong></td>
+          <td><span class="price-kit-sm">250 MAD</span> <span style="color:var(--muted);font-size:.78rem;text-decoration:line-through;margin-left:6px;">310 MAD</span></td>
+          <td class="save-cell" style="text-align:right">60 MAD 🎉</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="section">
+  <p class="sec-eye">PROCESSUS</p>
+  <h2 class="sec-title">Comment ça <span>fonctionne</span> ?</h2>
+  <div class="how-grid">
+    <div class="how-card"><div class="how-num">01</div><div class="how-icon">🛒</div><div class="how-title">Choisissez votre Kit</div><div class="how-desc">Sélectionnez le kit adapté à votre niveau et vos projets. Chaque kit est conçu par nos experts.</div></div>
+    <div class="how-card"><div class="how-num">02</div><div class="how-icon">📲</div><div class="how-title">Commandez WhatsApp</div><div class="how-desc">Envoyez votre commande en un clic sur WhatsApp. Confirmation et devis en moins de 5 minutes.</div></div>
+    <div class="how-card"><div class="how-num">03</div><div class="how-icon">📦</div><div class="how-title">Livraison 48h</div><div class="how-desc">Votre kit est emballé et expédié partout au Maroc. Suivi de commande disponible.</div></div>
+    <div class="how-card"><div class="how-num">04</div><div class="how-icon">🚀</div><div class="how-title">Construisez !</div><div class="how-desc">Tout est là, tout est compatible. Consultez notre page Projets pour les tutoriels pas-à-pas.</div></div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="section" style="padding-top:0">
+  <p class="sec-eye">AVIS CLIENTS</p>
+  <h2 class="sec-title">Ils ont <span>aimé</span></h2>
+  <div class="testi-grid">
+    <div class="testi">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Le kit Arduino Starter m'a permis de commencer la semaine même. Tout était là, bien emballé. J'ai réalisé mon premier projet LED en 2 heures !"</p>
+      <div class="testi-author"><div class="testi-avatar">👨‍💻</div><div><div class="testi-name">Yassine M.</div><div class="testi-city">Casablanca</div></div></div>
+    </div>
+    <div class="testi">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Le Kit IoT ESP32 est incroyable pour le prix. J'ai déjà connecté ma station météo à Home Assistant. Taha répond super vite sur WhatsApp !"</p>
+      <div class="testi-author"><div class="testi-avatar">👩‍🔬</div><div><div class="testi-name">Salma K.</div><div class="testi-city">Rabat</div></div></div>
+    </div>
+    <div class="testi">
+      <div class="testi-stars">★★★★☆</div>
+      <p class="testi-text">"Le Smart Home Kit est complet. Composants de qualité, livraison en 24h à Marrakech. Je recommande à tous les étudiants en électronique."</p>
+      <div class="testi-author"><div class="testi-avatar">🧑‍🎓</div><div><div class="testi-name">Hamza T.</div><div class="testi-city">Marrakech</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA STRIP -->
+<div class="cta-strip">
+  <div class="cta-inner">
+    <h2>Prêt à <span>économiser</span> ?</h2>
+    <p>Commandez votre kit maintenant et recevez-le en 48h partout au Maroc. Compatibilité 100% garantie — support WhatsApp inclus.</p>
+    <div class="cta-row">
+      <a class="btn-wa" href="https://wa.me/212676146153?text=Bonjour%20TechBits%2C%20je%20veux%20commander%20un%20Bundle%20Kit%20!" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Commander un Kit
+      </a>
+      <a class="btn-browse" href="projets.html">🔬 Voir les Projets</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <ul class="footer-links">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="esp32.html">ESP32</a></li>
+    <li><a href="arduino.html">Arduino</a></li>
+    <li><a href="projets.html">Projets</a></li>
+    <li><a href="bundles.html">Kits</a></li>
+  </ul>
+  <p><strong>TECHBITS.MA</strong> · Composants électroniques · Maroc · 0676 14 61 53</p>
+</footer>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()">
+  <div class="bmodal">
+    <div class="bmodal-head">
+      <div class="bmodal-title" id="mTitle"></div>
+      <button class="bmodal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="bmodal-body">
+      <div class="bmodal-section">
+        <h4>📦 CONTENU DU KIT</h4>
+        <div class="bmodal-items" id="mItems"></div>
+      </div>
+      <div class="bmodal-total">
+        <div>
+          <div class="btotal-label">PRIX DU KIT</div>
+          <div class="btotal-save" id="mSave"></div>
+        </div>
+        <div class="btotal-val" id="mPrice"></div>
+      </div>
+      <div class="bmodal-btns">
+        <a class="bmbtn secondary" href="projets.html">🔬 Voir les projets compatibles</a>
+        <a class="bmbtn primary" id="mWa" href="#" target="_blank">📲 Commander ce Kit</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const KITS = [
+  {
+    name:'Arduino Starter Kit',
+    price:'135 MAD',
+    save:'✦ Économie de 30 MAD vs achat séparé',
+    wa:'https://wa.me/212676146153?text=Bonjour%20TechBits%2C%20je%20commande%20le%20Arduino%20Starter%20Kit%20%E2%80%94%20135%20MAD',
+    items:[
+      {icon:'⚙️', name:'Arduino Uno R3',       qty:'×1', price:'85 MAD'},
+      {icon:'🔌', name:'Breadboard 830 pts',    qty:'×1', price:'30 MAD'},
+      {icon:'🌈', name:'Câbles Dupont',          qty:'×40',price:'20 MAD'},
+      {icon:'💡', name:'LEDs mixtes (5 couleurs)',qty:'×20',price:'10 MAD'},
+      {icon:'🔧', name:'Kit résistances',        qty:'×1', price:'10 MAD'},
+      {icon:'🔘', name:'Boutons tactiles',        qty:'×5', price:'10 MAD'},
+    ]
+  },
+  {
+    name:'IoT ESP32 Kit',
+    price:'180 MAD',
+    save:'✦ Économie de 45 MAD vs achat séparé',
+    wa:'https://wa.me/212676146153?text=Bonjour%20TechBits%2C%20je%20commande%20le%20IoT%20ESP32%20Kit%20%E2%80%94%20180%20MAD',
+    items:[
+      {icon:'🔌', name:'ESP32 DevKit v1',       qty:'×1', price:'75 MAD'},
+      {icon:'🌡️', name:'Capteur DHT22',         qty:'×1', price:'25 MAD'},
+      {icon:'🖥️', name:'Écran OLED 0.96" I²C', qty:'×1', price:'35 MAD'},
+      {icon:'⚡', name:'Module Relais 5V',       qty:'×1', price:'20 MAD'},
+      {icon:'🔌', name:'Breadboard + Câbles',   qty:'×1', price:'35 MAD'},
+      {icon:'🔋', name:'Alimentation 5V 1A',    qty:'×1', price:'35 MAD'},
+    ]
+  },
+  {
+    name:'Smart Home Kit',
+    price:'250 MAD',
+    save:'✦ Économie de 60 MAD vs achat séparé',
+    wa:'https://wa.me/212676146153?text=Bonjour%20TechBits%2C%20je%20commande%20le%20Smart%20Home%20Kit%20%E2%80%94%20250%20MAD',
+    items:[
+      {icon:'🔌', name:'ESP32 DevKit v1',       qty:'×1', price:'75 MAD'},
+      {icon:'⚡', name:'Module 4 Relais 5V',    qty:'×1', price:'45 MAD'},
+      {icon:'🌡️', name:'Capteur DHT22',         qty:'×1', price:'25 MAD'},
+      {icon:'👁️', name:'Capteur PIR HC-SR501',  qty:'×1', price:'20 MAD'},
+      {icon:'🖥️', name:'Écran OLED 0.96"',      qty:'×1', price:'35 MAD'},
+      {icon:'🔋', name:'Alimentation 5V 2A',    qty:'×1', price:'45 MAD'},
+      {icon:'🔌', name:'Breadboard + Câbles',   qty:'×1', price:'65 MAD'},
+    ]
+  }
+];
+
+function openModal(i){
+  const k = KITS[i];
+  document.getElementById('mTitle').textContent = k.name;
+  document.getElementById('mPrice').textContent = k.price;
+  document.getElementById('mSave').textContent  = k.save;
+  document.getElementById('mWa').href = k.wa;
+  document.getElementById('mItems').innerHTML = k.items.map(it=>`
+    <div class="bmodal-item">
+      <div class="bitem-left">
+        <span class="bitem-icon">${it.icon}</span>
+        <span class="bitem-name">${it.name}<span class="bitem-qty">${it.qty}</span></span>
+      </div>
+      <span class="bitem-price">${it.price}</span>
+    </div>`).join('');
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeModal(){
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+/* ── THREE-DOT MENU ── */
+(function(){
+  // particle bg in menu
+  const c = document.getElementById('menuParticles');
+  if(!c) return;
+  const ctx = c.getContext('2d');
+  function resize(){ c.width = window.innerWidth; c.height = window.innerHeight; }
+  resize(); window.addEventListener('resize', resize);
+  const pts = [];
+  for(let i=0;i<45;i++) pts.push({x:Math.random()*1600,y:Math.random()*900,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.2+.3,a:Math.random()*.25});
+  function drawMenu(){
+    ctx.clearRect(0,0,c.width,c.height);
+    pts.forEach(p=>{
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0)p.x=c.width; if(p.x>c.width)p.x=0;
+      if(p.y<0)p.y=c.height; if(p.y>c.height)p.y=0;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(0,229,255,${p.a})`; ctx.fill();
+    });
+    for(let i=0;i<pts.length;i++){
+      for(let j=i+1;j<pts.length;j++){
+        const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y, d=Math.sqrt(dx*dx+dy*dy);
+        if(d<130){ ctx.beginPath(); ctx.moveTo(pts[i].x,pts[i].y); ctx.lineTo(pts[j].x,pts[j].y);
+          ctx.strokeStyle=`rgba(0,229,255,${(1-d/130)*.06})`; ctx.lineWidth=.4; ctx.stroke(); }
+      }
+    }
+    requestAnimationFrame(drawMenu);
+  }
+  drawMenu();
+})();
+
+function toggleMenu(){
+  const btn = document.getElementById('menuBtn');
+  const ov  = document.getElementById('menuOverlay');
+  btn.classList.toggle('open');
+  ov.classList.toggle('open');
+  document.body.style.overflow = ov.classList.contains('open') ? 'hidden' : '';
+}
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape' && document.getElementById('menuOverlay').classList.contains('open')) toggleMenu();
+});
+
+</script>
+</body>
+</html>
